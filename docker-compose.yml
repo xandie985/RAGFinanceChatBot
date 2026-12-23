@@ -1,0 +1,17 @@
+services:
+  app:
+    build: .
+    image: finrag
+    ports:
+      - "127.0.0.1:7860:7860"
+    environment:
+      # Values come from your shell or .env. The default is an LLM server on the host machine
+      # (on Linux it must listen on an address the container can reach, not only 127.0.0.1).
+      FINRAG_LLM_BASE_URL: ${FINRAG_LLM_BASE_URL:-http://host.docker.internal:8080/v1}
+      FINRAG_LLM_MODEL: ${FINRAG_LLM_MODEL:-local}
+      FINRAG_LLM_API_KEY: ${FINRAG_LLM_API_KEY:-not-needed}
+      FINRAG_LLM_TEMPERATURE: ${FINRAG_LLM_TEMPERATURE:-0}
+      FINRAG_LLM_MAX_TOKENS: ${FINRAG_LLM_MAX_TOKENS:-700}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped

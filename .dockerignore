@@ -1,0 +1,10 @@
+# Allow only what the image needs, so secrets and local files are never sent to the builder.
+*
+!pyproject.toml
+!uv.lock
+!README.md
+!src
+!data/reports
+**/__pycache__
+**/.DS_Store
+**/.env*

@@ -41,7 +41,6 @@ packages = ["src/finrag"]
 [tool.ruff]
 line-length = 100
 src = ["src", "tests"]
-extend-exclude = ["notebooks"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]

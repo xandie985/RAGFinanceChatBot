@@ -31,8 +31,8 @@ checked by a person, and LLM-written questions may be easier or more regular tha
 - **Dev and test.** The answer prompt was adjusted once, on dev. Chunk size, candidate count, fusion constant and
   top five are untuned defaults. The setup was committed (`fa6fe3b`) before the test split was run, once.
 - **Uncertainty.** Recall gains have paired bootstrap intervals over questions. Proportions have Wilson intervals.
-- "Dense only" is the *method* of the 2024 version (plain top-five vector search) with today's
-  chunker and embedding model. It is not a measurement of the old app.
+- "Dense only" is the baseline: plain top-five vector search over the same chunks and embedding model, without the
+  company header.
 
 ## Results on the test split
 

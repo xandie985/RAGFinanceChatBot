@@ -1,0 +1,136 @@
+{
+ "model": "Qwen3.5-9B-MLX-8bit",
+ "answers": [
+  {
+   "note": "A figure from a table",
+   "question": "What were NVIDIA's total audit fees in fiscal 2023?",
+   "searched_for": "What were NVIDIA's total audit fees in fiscal 2023?",
+   "answer": "NVIDIA's total audit fees in fiscal 2023 were $6,858,279 [1].",
+   "abstained": false,
+   "correction": null,
+   "warnings": [],
+   "sources": [
+    {
+     "number": 1,
+     "title": "Nvidia 2023 annual report",
+     "page": 87,
+     "text": "Fees Billed by the Independent Registered Public Accounting Firm\nThe following is a summary of fees billed by PwC for Fiscal 2023 and 2022 for audit, tax and other professional services\nduring each fiscal year:\nFiscal 2023 Fiscal 2022\nAudit Fees (1) $ 6,858,279 $ 6,762,002\nAudit Related Fees (2)  243,400  491,100\nTax Fees (3)  1,189,263  708,680\nAll Other Fees (4)  17,858  12,900\nTotal Fees $ 8,308,800 $ 7,974,682\n(1) For the audit of our consolidated financial statements, including business combination activities during the year, the audit of our internal control over\nfinancial reporting, review of our quarterly financial statements and annual reports, review of SEC registration statements and related consents, review\nof SEC filings for public debt financing and related comfort letters, and fees related to statutory audits of some of our international entities."
+    }
+   ]
+  },
+  {
+   "note": "A comparison",
+   "question": "Compare R&D spending at Microsoft and Alphabet",
+   "searched_for": "Compare R&D spending at Microsoft and Alphabet",
+   "answer": "Alphabet's R&D expenses were $45,427 million in 2023, compared to Microsoft's R&D expenses of $27,195 million for the fiscal year ended June 30, 2023 [1][10]. Alphabet's R&D spending as a percentage of revenues was 15% in 2023, while Microsoft's was 13% [1][2].",
+   "abstained": false,
+   "correction": null,
+   "warnings": [],
+   "sources": [
+    {
+     "number": 1,
+     "title": "Alphabet 2023 annual report",
+     "page": 39,
+     "text": "Research and Development\nThe following table presents R&D expenses (in millions, except percentages):\nYear Ended December 31,\n2022 2023\nResearch and development expenses $ 39,500 $ 45,427\nResearch and development expenses as a percentage of revenues  14 %  15 %\nR&D expenses increased $5.9 billion from 2022 to 2023 primarily driven by an increase in compensation\nexpenses of $2.9 billion, $870 million in charges related to our office space optimization efforts, and an increase in\ndepreciation expense of $722 million. The $2.9 billion increase in compensation expenses was largely the result of a\n4% increase in average headcount, after adjusting for roles affected by the reduction in our workforce, and an increase\nin SBC expense. Additionally, the increase in compensation expenses included $848 million in employee severance\ncharges associated with the reduction in our workforce. The $722 million increase in depreciation expense reflected an"
+    },
+    {
+     "number": 2,
+     "title": "Microsoft 2023 annual report",
+     "page": 34,
+     "text": "As a percent of revenue 13%  12%  1ppt\nResearch and development expenses include payroll, employee benefits, stock-based compensation expense, and other\nheadcount-related expenses associated with product development. Research and development expenses also include\nthird-party development and programming costs and the amortization of purchased software code and services content.\nFiscal Year 2023 Compared with Fiscal Year 2022\nResearch and development expenses increased $2.7 billion or 11% driven by investments in cloud engineering and\nLinkedIn.\nSales and Marketing\n(In millions, except percentages) 2023 2022\nPercentage\nChange\nSales and marketing $ 22,759  $ 21,825  4%\nAs a percent of revenue 11%  11%  0ppt\nSales and marketing expenses include payroll, employee benefits, stock-based compensation expense, and other\nheadcount-related expenses associated with sales and marketing personnel, and the costs of advertising, promotions,\ntrade shows, seminars, and other programs."
+    },
+    {
+     "number": 10,
+     "title": "Microsoft 2023 annual report",
+     "page": 44,
+     "text": "43\nFINANCIAL STATEMENTS AND SUPPLEMENTARY DATA\nINCOME STATEMENTS\n(In millions, except per share amounts)\nYear Ended June 30, 2023 2022 2021\nRevenue:\nProduct $ 64,699 $ 72,732 $ 71,074\nService and other 147,216 125,538 97,014\nTotal revenue 211,915 198,270 168,088\nCost of revenue:\nProduct 17,804 19,064 18,219\nService and other 48,059 43,586 34,013\nTotal cost of revenue 65,863 62,650 52,232\nGross margin 146,052 135,620 115,856\nResearch and development 27,195 24,512 20,716\nSales and marketing 22,759 21,825 20,117\nGeneral and administrative 7,575 5,900 5,107\nOperating income 88,523 83,383 69,916\nOther income, net 788 333 1,186\nIncome before income taxes 89,311 83,716 71,102\nProvision for income taxes 16,950 10,978 9,831\nNet income $ 72,361 $ 72,738 $ 61,271\nEarnings per share:\nBasic $ 9.72 $ 9.70 $ 8.12\nDiluted $ 9.68 $ 9.65 $ 8.05\nWeighted average shares outstanding:\nBasic 7,446 7,496 7,547\nDiluted 7,472 7,540 7,608\nRefer to accompanying notes."
+    }
+   ]
+  },
+  {
+   "note": "A simple lookup",
+   "question": "What was Alphabet's total revenue in 2023?",
+   "searched_for": "What was Alphabet's total revenue in 2023?",
+   "answer": "Alphabet's total revenue in 2023 was $307,394 million [1]. This figure is also confirmed in the Consolidated Statements of Income as $307,394 million [5].",
+   "abstained": false,
+   "correction": null,
+   "warnings": [],
+   "sources": [
+    {
+     "number": 1,
+     "title": "Alphabet 2023 annual report",
+     "page": 87,
+     "text": "2021 2022 2023\nRevenues:\nGoogle Services $ 237,529 $ 253,528 $ 272,543\nGoogle Cloud  19,206  26,280  33,088\nOther Bets  753  1,068  1,527\nHedging gains (losses)  149  1,960  236\nTotal revenues $ 257,637 $ 282,836 $ 307,394\nOperating income (loss):\nGoogle Services $ 88,132 $ 82,699 $ 95,858\nGoogle Cloud  (2,282)  (1,922)  1,716\nOther Bets  (4,051)  (4,636)  (4,095)\nAlphabet-level activities  (3,085)  (1,299)  (9,186)\nTotal income from operations $ 78,714 $ 74,842 $ 84,293\nSee Note 2 for information relating to revenues by geography.\nTable of Contents Alphabet Inc.\n86."
+    },
+    {
+     "number": 5,
+     "title": "Alphabet 2023 annual report",
+     "page": 53,
+     "text": "Alphabet Inc.\nCONSOLIDATED STATEMENTS OF INCOME\n(in millions, except per share amounts)\nYear Ended December 31,\n2021 2022 2023\nRevenues $ 257,637 $ 282,836 $ 307,394\nCosts and expenses:\nCost of revenues  110,939  126,203  133,332\nResearch and development  31,562  39,500  45,427\nSales and marketing  22,912  26,567  27,917\nGeneral and administrative  13,510  15,724  16,425\nTotal costs and expenses  178,923  207,994  223,101\nIncome from operations  78,714  74,842  84,293\nOther income (expense), net  12,020  (3,514)  1,424\nIncome before income taxes  90,734  71,328  85,717\nProvision for income taxes  14,701  11,356  11,922\nNet income $ 76,033 $ 59,972 $ 73,795\nBasic net income per share of Class A, Class B, and Class C stock $ 5.69 $ 4.59 $ 5.84\nDiluted net income per share of Class A, Class B, and Class C stock $ 5.61 $ 4.56 $ 5.80\nSee accompanying notes.\nTable of Contents Alphabet Inc.\n52."
+    }
+   ]
+  },
+  {
+   "note": "A follow-up question",
+   "question": "And Microsoft's?",
+   "searched_for": "What was Microsoft's total revenue in 2023?",
+   "answer": "Microsoft's total revenue for the year ended June 30, 2023, was $211,915 million. This figure is consistently reported across multiple sections of the annual report, including the segment revenue table and the income statement [1][3][4].",
+   "abstained": false,
+   "correction": null,
+   "warnings": [],
+   "sources": [
+    {
+     "number": 1,
+     "title": "Microsoft 2023 annual report",
+     "page": 76,
+     "text": "Other countries 105,171 98,052 84,135\nTotal $ 211,915 $ 198,270 $ 168,088\n(a) Includes billings to OEMs and certain multinational organizations because of the nature of these businesses and the\nimpracticability of determining the geographic source of the revenue.\nRevenue, classified by significant product and service offerings, was as follows:\n(In millions)\nYear Ended June 30, 2023 2022 2021\nServer products and cloud services $ 79,970 $ 67,350 $ 52,589\nOffice products and cloud services 48,728 44,862 39,872\nWindows 21,507 24,732 22,488\nGaming 15,466 16,230 15,370\nLinkedIn 15,145 13,816 10,289"
+    },
+    {
+     "number": 3,
+     "title": "Microsoft 2023 annual report",
+     "page": 44,
+     "text": "43\nFINANCIAL STATEMENTS AND SUPPLEMENTARY DATA\nINCOME STATEMENTS\n(In millions, except per share amounts)\nYear Ended June 30, 2023 2022 2021\nRevenue:\nProduct $ 64,699 $ 72,732 $ 71,074\nService and other 147,216 125,538 97,014\nTotal revenue 211,915 198,270 168,088\nCost of revenue:\nProduct 17,804 19,064 18,219\nService and other 48,059 43,586 34,013\nTotal cost of revenue 65,863 62,650 52,232\nGross margin 146,052 135,620 115,856\nResearch and development 27,195 24,512 20,716\nSales and marketing 22,759 21,825 20,117\nGeneral and administrative 7,575 5,900 5,107\nOperating income 88,523 83,383 69,916\nOther income, net 788 333 1,186\nIncome before income taxes 89,311 83,716 71,102\nProvision for income taxes 16,950 10,978 9,831\nNet income $ 72,361 $ 72,738 $ 61,271\nEarnings per share:\nBasic $ 9.72 $ 9.70 $ 8.12\nDiluted $ 9.68 $ 9.65 $ 8.05\nWeighted average shares outstanding:\nBasic 7,446 7,496 7,547\nDiluted 7,472 7,540 7,608\nRefer to accompanying notes."
+    },
+    {
+     "number": 4,
+     "title": "Microsoft 2023 annual report",
+     "page": 76,
+     "text": "(In millions)\nYear Ended June 30, 2023 2022 2021\nRevenue\nProductivity and Business Processes $ 69,274 $ 63,364 $ 53,915\nIntelligent Cloud 87,907 74,965 59,728\nMore Personal Computing 54,734 59,941 54,445\nTotal $ 211,915 $ 198,270 $ 168,088\nOperating Income\nProductivity and Business Processes $ 34,189 $ 29,690 $ 24,351\nIntelligent Cloud 37,884 33,203 26,471\nMore Personal Computing 16,450 20,490 19,094\nTotal $ 88,523 $ 83,383 $ 69,916\nNo sales to an individual customer or country other than the United States accounted for more than 10% of revenue for\nfiscal years 2023, 2022, or 2021. Revenue, classified by the major geographic areas in which our customers were located,\nwas as follows:\n(In millions)\nYear Ended June 30, 2023 2022 2021\nUnited States (a) $ 106,744 $ 100,218 $ 83,953\nOther countries 105,171 98,052 84,135\nTotal $ 211,915 $ 198,270 $ 168,088\n(a) Includes billings to OEMs and certain multinational organizations because of the nature of these businesses and the"
+    }
+   ]
+  },
+  {
+   "note": "Not in the reports",
+   "question": "What was Apple's revenue in 2023?",
+   "searched_for": "What was Apple's revenue in 2023?",
+   "answer": "NOT_IN_REPORTS",
+   "abstained": true,
+   "correction": null,
+   "warnings": [],
+   "sources": []
+  },
+  {
+   "note": "A mistake",
+   "question": "Compare how much Alphabet spent on advertising and promotion in calendar 2023 with Microsoft's advertising expense in fiscal 2023.",
+   "searched_for": "Compare how much Alphabet spent on advertising and promotion in calendar 2023 with Microsoft's advertising expense in fiscal 2023.",
+   "answer": "Alphabet spent $8.7 billion on advertising and promotional expenses in 2023, while Microsoft's advertising expense was $1.5 billion in fiscal year 2023 [1][4].",
+   "abstained": false,
+   "correction": "Wrong. Microsoft's fiscal 2023 figure is $904 million; $1.5 billion is the year before.",
+   "warnings": [],
+   "sources": [
+    {
+     "number": 1,
+     "title": "Alphabet 2023 annual report",
+     "page": 59,
+     "text": "through settlement. The fair value of awards granted by Other Bet companies is based on the equity valuation of the\nrespective Other Bet company.\nAdvertising and Promotional Expenses\nWe expense advertising and promotional costs in the period in which they are incurred. For the years ended\nDecember 31, 2021, 2022, and 2023, advertising and promotional expenses totaled approximately $7.9 billion, $9.2\nbillion, and $8.7 billion, respectively.\nPerformance Fees\nPerformance fees refer to compensation arrangements with payouts based on realized returns from certain\ninvestments. We record compensation expense based on the estimated payouts on an ongoing basis, which may\nresult in expense recognized before investment returns are realized and compensation is paid and may require the use\nof unobservable inputs. Performance fees are recorded as a component of OI&E.\nFair Value Measurements"
+    },
+    {
+     "number": 4,
+     "title": "Microsoft 2023 annual report",
+     "page": 53,
+     "text": "52\ntechnological feasibility is reached, which for our software products, is generally shortly before the products are released\nto production. Once technological feasibility is reached, such costs are capitalized and amortized to cost of revenue over\nthe estimated lives of the products.\nSales and Marketing\nSales and marketing expenses include payroll, employee benefits, stock-based compensation expense, and other\nheadcount-related expenses associated with sales and marketing personnel, and the costs of advertising, promotions,\ntrade shows, seminars, and other programs. Advertising costs are expensed as incurred. Advertising expense was\n$904 million, $1.5 billion, and $1.5 billion in fiscal years 2023, 2022, and 2021, respectively.\nStock-Based Compensation\nCompensation cost for stock awards, which include restricted stock units (“RSUs”) and performance stock units (“PSUs”),"
+    }
+   ]
+  }
+ ]
+}

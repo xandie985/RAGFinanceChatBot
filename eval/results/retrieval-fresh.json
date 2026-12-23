@@ -1,0 +1,690 @@
+{
+  "Dense only": {
+    "cross-01": {
+      "recall": 0.0,
+      "complete": 0.0,
+      "mrr": 0.0,
+      "ndcg": 0.0
+    },
+    "cross-02": {
+      "recall": 0.3333333333333333,
+      "complete": 0.0,
+      "mrr": 1.0,
+      "ndcg": 0.46927872602275644
+    },
+    "cross-03": {
+      "recall": 0.3333333333333333,
+      "complete": 0.0,
+      "mrr": 1.0,
+      "ndcg": 0.46927872602275644
+    },
+    "cross-04": {
+      "recall": 0.6666666666666666,
+      "complete": 0.0,
+      "mrr": 0.5,
+      "ndcg": 0.49818925746641285
+    },
+    "cross-05": {
+      "recall": 0.5,
+      "complete": 0.0,
+      "mrr": 1.0,
+      "ndcg": 0.6131471927654584
+    },
+    "cross-06": {
+      "recall": 0.0,
+      "complete": 0.0,
+      "mrr": 0.0,
+      "ndcg": 0.0
+    },
+    "cross-07": {
+      "recall": 0.0,
+      "complete": 0.0,
+      "mrr": 0.0,
+      "ndcg": 0.0
+    },
+    "cross-08": {
+      "recall": 0.0,
+      "complete": 0.0,
+      "mrr": 0.0,
+      "ndcg": 0.0
+    },
+    "cross-09": {
+      "recall": 0.5,
+      "complete": 0.0,
+      "mrr": 1.0,
+      "ndcg": 0.6131471927654584
+    },
+    "cross-10": {
+      "recall": 0.5,
+      "complete": 0.0,
+      "mrr": 1.0,
+      "ndcg": 0.6131471927654584
+    },
+    "cross-11": {
+      "recall": 0.5,
+      "complete": 0.0,
+      "mrr": 1.0,
+      "ndcg": 0.6131471927654584
+    },
+    "cross-12": {
+      "recall": 1.0,
+      "complete": 1.0,
+      "mrr": 0.5,
+      "ndcg": 0.6240505200038379
+    },
+    "cross-13": {
+      "recall": 1.0,
+      "complete": 1.0,
+      "mrr": 0.5,
+      "ndcg": 0.6509209298071326
+    },
+    "cross-14": {
+      "recall": 1.0,
+      "complete": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  "Dense + header": {
+    "cross-01": {
+      "recall": 0.0,
+      "complete": 0.0,
+      "mrr": 0.0,
+      "ndcg": 0.0
+    },
+    "cross-02": {
+      "recall": 1.0,
+      "complete": 1.0,
+      "mrr": 1.0,
+      "ndcg": 0.9674679834891693
+    },
+    "cross-03": {
+      "recall": 0.3333333333333333,
+      "complete": 0.0,
+      "mrr": 1.0,
+      "ndcg": 0.46927872602275644
+    },
+    "cross-04": {
+      "recall": 0.3333333333333333,
+      "complete": 0.0,
+      "mrr": 1.0,
+      "ndcg": 0.46927872602275644
+    },
+    "cross-05": {
+      "recall": 1.0,
+      "complete": 1.0,
+      "mrr": 1.0,
+      "ndcg": 0.9197207891481876
+    },
+    "cross-06": {
+      "recall": 1.0,
+      "complete": 1.0,
+      "mrr": 1.0,
+      "ndcg": 0.9197207891481876
+    },
+    "cross-07": {
+      "recall": 0.0,
+      "complete": 0.0,
+      "mrr": 0.0,
+      "ndcg": 0.0
+    },
+    "cross-08": {
+      "recall": 0.5,
+      "complete": 0.0,
+      "mrr": 0.5,
+      "ndcg": 0.38685280723454163
+    },
+    "cross-09": {
+      "recall": 0.5,
+      "complete": 0.0,
+      "mrr": 1.0,
+      "ndcg": 0.6131471927654584
+    },
+    "cross-10": {
+      "recall": 0.5,
+      "complete": 0.0,
+      "mrr": 1.0,
+      "ndcg": 0.6131471927654584
+    },
+    "cross-11": {
+      "recall": 0.5,
+      "complete": 0.0,
+      "mrr": 1.0,
+      "ndcg": 0.6131471927654584
+    },
+    "cross-12": {
+      "recall": 0.5,
+      "complete": 0.0,
+      "mrr": 0.3333333333333333,
+      "ndcg": 0.3065735963827292
+    },
+    "cross-13": {
+      "recall": 0.5,
+      "complete": 0.0,
+      "mrr": 1.0,
+      "ndcg": 0.6131471927654584
+    },
+    "cross-14": {
+      "recall": 0.5,
+      "complete": 0.0,
+      "mrr": 1.0,
+      "ndcg": 0.6131471927654584
+    }
+  },
+  "BM25 + header": {
+    "cross-01": {
+      "recall": 0.0,
+      "complete": 0.0,
+      "mrr": 0.0,
+      "ndcg": 0.0
+    },
+    "cross-02": {
+      "recall": 0.3333333333333333,
+      "complete": 0.0,
+      "mrr": 1.0,
+      "ndcg": 0.46927872602275644
+    },
+    "cross-03": {
+      "recall": 0.3333333333333333,
+      "complete": 0.0,
+      "mrr": 1.0,
+      "ndcg": 0.46927872602275644
+    },
+    "cross-04": {
+      "recall": 0.3333333333333333,
+      "complete": 0.0,
+      "mrr": 0.2,
+      "ndcg": 0.18154179253735267
+    },
+    "cross-05": {
+      "recall": 1.0,
+      "complete": 1.0,
+      "mrr": 1.0,
+      "ndcg": 0.8772153153380493
+    },
+    "cross-06": {
+      "recall": 1.0,
+      "complete": 1.0,
+      "mrr": 1.0,
+      "ndcg": 0.8772153153380493
+    },
+    "cross-07": {
+      "recall": 0.5,
+      "complete": 0.0,
+      "mrr": 1.0,
+      "ndcg": 0.6131471927654584
+    },
+    "cross-08": {
+      "recall": 1.0,
+      "complete": 1.0,
+      "mrr": 0.5,
+      "ndcg": 0.6509209298071326
+    },
+    "cross-09": {
+      "recall": 1.0,
+      "complete": 1.0,
+      "mrr": 1.0,
+      "ndcg": 0.9197207891481876
+    },
+    "cross-10": {
+      "recall": 0.5,
+      "complete": 0.0,
+      "mrr": 0.25,
+      "ndcg": 0.2640681225725909
+    },
+    "cross-11": {
+      "recall": 0.5,
+      "complete": 0.0,
+      "mrr": 0.3333333333333333,
+      "ndcg": 0.3065735963827292
+    },
+    "cross-12": {
+      "recall": 0.5,
+      "complete": 0.0,
+      "mrr": 1.0,
+      "ndcg": 0.6131471927654584
+    },
+    "cross-13": {
+      "recall": 0.5,
+      "complete": 0.0,
+      "mrr": 1.0,
+      "ndcg": 0.6131471927654584
+    },
+    "cross-14": {
+      "recall": 0.0,
+      "complete": 0.0,
+      "mrr": 0.0,
+      "ndcg": 0.0
+    }
+  },
+  "Hybrid": {
+    "cross-01": {
+      "recall": 0.0,
+      "complete": 0.0,
+      "mrr": 0.0,
+      "ndcg": 0.0
+    },
+    "cross-02": {
+      "recall": 0.6666666666666666,
+      "complete": 0.0,
+      "mrr": 1.0,
+      "ndcg": 0.6713860725233041
+    },
+    "cross-03": {
+      "recall": 0.3333333333333333,
+      "complete": 0.0,
+      "mrr": 1.0,
+      "ndcg": 0.46927872602275644
+    },
+    "cross-04": {
+      "recall": 1.0,
+      "complete": 1.0,
+      "mrr": 1.0,
+      "ndcg": 0.9674679834891693
+    },
+    "cross-05": {
+      "recall": 1.0,
+      "complete": 1.0,
+      "mrr": 1.0,
+      "ndcg": 0.9197207891481876
+    },
+    "cross-06": {
+      "recall": 1.0,
+      "complete": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0
+    },
+    "cross-07": {
+      "recall": 0.5,
+      "complete": 0.0,
+      "mrr": 0.5,
+      "ndcg": 0.38685280723454163
+    },
+    "cross-08": {
+      "recall": 1.0,
+      "complete": 1.0,
+      "mrr": 0.5,
+      "ndcg": 0.6934264036172708
+    },
+    "cross-09": {
+      "recall": 0.5,
+      "complete": 0.0,
+      "mrr": 1.0,
+      "ndcg": 0.6131471927654584
+    },
+    "cross-10": {
+      "recall": 0.5,
+      "complete": 0.0,
+      "mrr": 0.25,
+      "ndcg": 0.2640681225725909
+    },
+    "cross-11": {
+      "recall": 1.0,
+      "complete": 1.0,
+      "mrr": 1.0,
+      "ndcg": 0.8503449055347546
+    },
+    "cross-12": {
+      "recall": 1.0,
+      "complete": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0
+    },
+    "cross-13": {
+      "recall": 0.5,
+      "complete": 0.0,
+      "mrr": 1.0,
+      "ndcg": 0.6131471927654584
+    },
+    "cross-14": {
+      "recall": 0.5,
+      "complete": 0.0,
+      "mrr": 0.2,
+      "ndcg": 0.23719771276929622
+    }
+  },
+  "Hybrid + rerank": {
+    "cross-01": {
+      "recall": 0.3333333333333333,
+      "complete": 0.0,
+      "mrr": 0.2,
+      "ndcg": 0.18154179253735267
+    },
+    "cross-02": {
+      "recall": 0.6666666666666666,
+      "complete": 0.0,
+      "mrr": 1.0,
+      "ndcg": 0.6713860725233041
+    },
+    "cross-03": {
+      "recall": 0.3333333333333333,
+      "complete": 0.0,
+      "mrr": 0.5,
+      "ndcg": 0.2960819109658652
+    },
+    "cross-04": {
+      "recall": 1.0,
+      "complete": 1.0,
+      "mrr": 1.0,
+      "ndcg": 0.8529278650606567
+    },
+    "cross-05": {
+      "recall": 1.0,
+      "complete": 1.0,
+      "mrr": 1.0,
+      "ndcg": 0.9197207891481876
+    },
+    "cross-06": {
+      "recall": 1.0,
+      "complete": 1.0,
+      "mrr": 0.5,
+      "ndcg": 0.6509209298071326
+    },
+    "cross-07": {
+      "recall": 1.0,
+      "complete": 1.0,
+      "mrr": 0.5,
+      "ndcg": 0.6934264036172708
+    },
+    "cross-08": {
+      "recall": 1.0,
+      "complete": 1.0,
+      "mrr": 1.0,
+      "ndcg": 0.8772153153380493
+    },
+    "cross-09": {
+      "recall": 1.0,
+      "complete": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0
+    },
+    "cross-10": {
+      "recall": 0.5,
+      "complete": 0.0,
+      "mrr": 1.0,
+      "ndcg": 0.6131471927654584
+    },
+    "cross-11": {
+      "recall": 1.0,
+      "complete": 1.0,
+      "mrr": 0.5,
+      "ndcg": 0.6509209298071326
+    },
+    "cross-12": {
+      "recall": 1.0,
+      "complete": 1.0,
+      "mrr": 1.0,
+      "ndcg": 0.8772153153380493
+    },
+    "cross-13": {
+      "recall": 1.0,
+      "complete": 1.0,
+      "mrr": 1.0,
+      "ndcg": 0.9197207891481876
+    },
+    "cross-14": {
+      "recall": 1.0,
+      "complete": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  "Hybrid + routing": {
+    "cross-01": {
+      "recall": 0.0,
+      "complete": 0.0,
+      "mrr": 0.0,
+      "ndcg": 0.0
+    },
+    "cross-02": {
+      "recall": 1.0,
+      "complete": 1.0,
+      "mrr": 0.5,
+      "ndcg": 0.7328286204777911
+    },
+    "cross-03": {
+      "recall": 0.3333333333333333,
+      "complete": 0.0,
+      "mrr": 0.3333333333333333,
+      "ndcg": 0.23463936301137822
+    },
+    "cross-04": {
+      "recall": 1.0,
+      "complete": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0
+    },
+    "cross-05": {
+      "recall": 1.0,
+      "complete": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0
+    },
+    "cross-06": {
+      "recall": 1.0,
+      "complete": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0
+    },
+    "cross-07": {
+      "recall": 0.5,
+      "complete": 0.0,
+      "mrr": 0.5,
+      "ndcg": 0.38685280723454163
+    },
+    "cross-08": {
+      "recall": 1.0,
+      "complete": 1.0,
+      "mrr": 1.0,
+      "ndcg": 0.8772153153380493
+    },
+    "cross-09": {
+      "recall": 0.5,
+      "complete": 0.0,
+      "mrr": 0.5,
+      "ndcg": 0.38685280723454163
+    },
+    "cross-10": {
+      "recall": 0.5,
+      "complete": 0.0,
+      "mrr": 1.0,
+      "ndcg": 0.6131471927654584
+    },
+    "cross-11": {
+      "recall": 1.0,
+      "complete": 1.0,
+      "mrr": 0.5,
+      "ndcg": 0.6934264036172708
+    },
+    "cross-12": {
+      "recall": 1.0,
+      "complete": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0
+    },
+    "cross-13": {
+      "recall": 1.0,
+      "complete": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0
+    },
+    "cross-14": {
+      "recall": 0.5,
+      "complete": 0.0,
+      "mrr": 0.2,
+      "ndcg": 0.23719771276929622
+    }
+  },
+  "Hybrid + routing + rerank": {
+    "cross-01": {
+      "recall": 0.0,
+      "complete": 0.0,
+      "mrr": 0.0,
+      "ndcg": 0.0
+    },
+    "cross-02": {
+      "recall": 0.6666666666666666,
+      "complete": 0.0,
+      "mrr": 0.3333333333333333,
+      "ndcg": 0.41618115554873086
+    },
+    "cross-03": {
+      "recall": 0.0,
+      "complete": 0.0,
+      "mrr": 0.0,
+      "ndcg": 0.0
+    },
+    "cross-04": {
+      "recall": 1.0,
+      "complete": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0
+    },
+    "cross-05": {
+      "recall": 1.0,
+      "complete": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0
+    },
+    "cross-06": {
+      "recall": 1.0,
+      "complete": 1.0,
+      "mrr": 1.0,
+      "ndcg": 0.8772153153380493
+    },
+    "cross-07": {
+      "recall": 1.0,
+      "complete": 1.0,
+      "mrr": 0.5,
+      "ndcg": 0.6934264036172708
+    },
+    "cross-08": {
+      "recall": 1.0,
+      "complete": 1.0,
+      "mrr": 1.0,
+      "ndcg": 0.8772153153380493
+    },
+    "cross-09": {
+      "recall": 1.0,
+      "complete": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0
+    },
+    "cross-10": {
+      "recall": 0.5,
+      "complete": 0.0,
+      "mrr": 0.5,
+      "ndcg": 0.38685280723454163
+    },
+    "cross-11": {
+      "recall": 1.0,
+      "complete": 1.0,
+      "mrr": 0.5,
+      "ndcg": 0.6934264036172708
+    },
+    "cross-12": {
+      "recall": 1.0,
+      "complete": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0
+    },
+    "cross-13": {
+      "recall": 1.0,
+      "complete": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0
+    },
+    "cross-14": {
+      "recall": 1.0,
+      "complete": 1.0,
+      "mrr": 1.0,
+      "ndcg": 0.8772153153380493
+    }
+  },
+  "Same, 5 passages per company": {
+    "cross-01": {
+      "recall": 0.6666666666666666,
+      "complete": 0.0,
+      "mrr": 0.1,
+      "ndcg": 0.2529716549381369
+    },
+    "cross-02": {
+      "recall": 1.0,
+      "complete": 1.0,
+      "mrr": 0.3333333333333333,
+      "ndcg": 0.5518331289811786
+    },
+    "cross-03": {
+      "recall": 0.3333333333333333,
+      "complete": 0.0,
+      "mrr": 0.16666666666666666,
+      "ndcg": 0.16716045496620227
+    },
+    "cross-04": {
+      "recall": 1.0,
+      "complete": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0
+    },
+    "cross-05": {
+      "recall": 1.0,
+      "complete": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0
+    },
+    "cross-06": {
+      "recall": 1.0,
+      "complete": 1.0,
+      "mrr": 1.0,
+      "ndcg": 0.8772153153380493
+    },
+    "cross-07": {
+      "recall": 1.0,
+      "complete": 1.0,
+      "mrr": 0.5,
+      "ndcg": 0.6934264036172708
+    },
+    "cross-08": {
+      "recall": 1.0,
+      "complete": 1.0,
+      "mrr": 1.0,
+      "ndcg": 0.8772153153380493
+    },
+    "cross-09": {
+      "recall": 1.0,
+      "complete": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0
+    },
+    "cross-10": {
+      "recall": 1.0,
+      "complete": 1.0,
+      "mrr": 0.5,
+      "ndcg": 0.5912352048230277
+    },
+    "cross-11": {
+      "recall": 1.0,
+      "complete": 1.0,
+      "mrr": 0.5,
+      "ndcg": 0.6934264036172708
+    },
+    "cross-12": {
+      "recall": 1.0,
+      "complete": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0
+    },
+    "cross-13": {
+      "recall": 1.0,
+      "complete": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0
+    },
+    "cross-14": {
+      "recall": 1.0,
+      "complete": 1.0,
+      "mrr": 1.0,
+      "ndcg": 0.8772153153380493
+    }
+  }
+}

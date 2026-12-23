@@ -22,7 +22,7 @@ MAX_UPLOAD_MB = 50
 
 EXAMPLES = [
     "What was Alphabet's total revenue in 2023?",
-    "How much did NVIDIA pay its auditor in fiscal 2023?",
+    "What were NVIDIA's total audit fees in fiscal 2023?",
     "Compare R&D spending at Microsoft and Alphabet",
     "What was Apple's revenue in 2023?",
     "Who chairs Alphabet's board?",

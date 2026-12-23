@@ -1,5 +1,7 @@
 # Financial Reports RAG
 
+**[Try the search in your browser](https://xandie985.github.io/RAGFinanceChatBot/)**
+
 Ask questions about the 2023 annual reports of Alphabet, Microsoft and NVIDIA (351 pages) and get short
 answers that cite the exact page. If the reports do not contain the answer, it says so.
 
@@ -108,18 +110,15 @@ make lint test
 The fast tests use fakes and finish in seconds. `uv run pytest -m slow` uses the real models and fails if recall drops.
 CI runs both, plus a Docker build. `uv run finrag eval --answers` reruns the evaluation.
 
+The project site is in `site/`. It runs the same search in the browser and shows recorded answers, because GitHub Pages cannot host a language model.
+Pushing to `main` publishes it.
+
 ## Limitations
 
 - Three reports, one language, text only: charts and scanned pages are not read.
 - Figures are checked, but not their units, or whether the right row or year was used.
 - No authentication or rate limiting. It is a demo, not a service.
 
-## Background and credit
-
-The first version (July 2024) was adapted from
-[RAG-GPT by Farzad Roozitalab](https://github.com/Farzad-R/LLM-Zero-to-Hundred/tree/master/RAG-GPT) and was called "FinGPT". It
-is not related to the AI4Finance FinGPT project. In December 2026 it was redesigned and rewritten as the `finrag`
-package, with AI coding assistance. The old code and notebook remain in the git history
-([ebc14ba](https://github.com/xandie985/RAGFinanceChatBot/tree/ebc14ba)); the evaluation scores in that notebook are not valid and should not be used.
+## Data
 
 The reports in `data/reports` belong to their companies and are included for research and demonstration.

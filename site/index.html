@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Financial Reports RAG</title>
+<meta name="description" content="Ask questions about the 2023 annual reports of Alphabet, Microsoft and NVIDIA, and check the page behind every answer.">
+<meta property="og:title" content="Financial Reports RAG">
+<meta property="og:description" content="Question answering over annual reports, with page citations and a measured evaluation.">
+<meta property="og:image" content="https://xandie985.github.io/RAGFinanceChatBot/demo.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M3 1h7l3 3v11H3z' fill='%230b6e4f'/><path d='M5 7h6M5 10h6' stroke='white'/></svg>">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="top">
+  <strong>Financial Reports RAG</strong>
+  <nav aria-label="Page">
+    <a href="#answers">Answers</a>
+    <a href="#results">Results</a>
+    <a href="https://github.com/xandie985/RAGFinanceChatBot">Code</a>
+  </nav>
+</header>
+
+<main>
+<section class="intro">
+  <h1>Ask an annual report. Check the page.</h1>
+  <p>Question answering over the 2023 annual reports of Alphabet, Microsoft and NVIDIA: 351 pages. Every answer
+  cites its page, and the system says so when the reports do not have the answer.</p>
+</section>
+
+<section id="search" aria-labelledby="search-title">
+  <h2 id="search-title">Search the reports</h2>
+  <form id="form" role="search">
+    <label for="question">Question</label>
+    <div class="row">
+      <input id="question" type="search" autocomplete="off" required maxlength="300"
+        placeholder="Ask about a company or figure">
+      <button type="submit">Search</button>
+    </div>
+  </form>
+  <div class="examples" id="examples" aria-label="Example questions">
+    <button type="button">How many people work at Alphabet?</button>
+    <button type="button">What are NVIDIA's biggest supply risks?</button>
+    <button type="button">Compare total assets at Microsoft and NVIDIA</button>
+  </div>
+  <p id="status" role="status">This runs in your browser, so questions stay on your device. The first search downloads
+  two small models (57 MB). Keyword results appear straight away, and the full search
+  takes a few seconds more.</p>
+  <noscript><p>Search needs JavaScript.</p></noscript>
+  <ol id="passages" class="passages"></ol>
+</section>
+
+<section id="answers" aria-labelledby="answers-title">
+  <h2 id="answers-title">Written answers</h2>
+  <p>In the full app, a language model writes an answer from the passages. This page has no model server, so these
+  are recordings of <span id="model">a local model</span>, unedited. The last one is wrong.</p>
+  <div class="answers">
+    <div id="questions" class="questions" role="group" aria-label="Recorded questions"></div>
+    <article id="answer" class="answer" aria-live="polite"></article>
+  </div>
+</section>
+
+<section id="results" aria-labelledby="results-title">
+  <h2 id="results-title">Measured results</h2>
+  <p>41 answerable and 10 unanswerable test questions, kept apart from development. Recall@5 is the share of the
+  evidence found in the top five passages.</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th scope="col">Search method</th><th scope="col">Recall@5</th><th scope="col">Correct answers</th><th scope="col">Search time</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Vector search only</th><td>0.59</td><td>22 of 41</td><td>14 ms</td></tr>
+      <tr><th scope="row">+ company and year on each passage</th><td>0.74</td><td></td><td>8 ms</td></tr>
+      <tr><th scope="row">+ keyword search</th><td>0.78</td><td></td><td>13 ms</td></tr>
+      <tr><th scope="row">+ reranking</th><td>0.90</td><td></td><td>315 ms</td></tr>
+      <tr><th scope="row">+ routing by company</th><td>0.93</td><td>35 of 41</td><td>382 ms</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Both versions declined all 10 questions that the reports cannot answer. Answers were scored for the first and last rows only,
+  with Qwen3.5-9B running on a laptop.</p>
+  <h3>What it gets wrong</h3>
+  <ul>
+    <li>It sometimes takes the right row but the wrong year, or a neighbouring figure.</li>
+    <li>The automatic figure check misses most of those, because the wrong number is on the cited page too.</li>
+    <li>Comparisons are harder than single facts: 11 of 14 correct on a later set, after giving each company its own five passages.</li>
+  </ul>
+  <p>The questions were written and checked with a language model, not yet by a person. Method, intervals and failures are in the
+  <a href="https://github.com/xandie985/RAGFinanceChatBot/blob/main/docs/EVALUATION.md">evaluation notes</a>.</p>
+</section>
+
+<section aria-labelledby="how-title">
+  <h2 id="how-title">How it works</h2>
+  <ol class="steps">
+    <li><strong>Find the company.</strong> A question naming two companies becomes two searches, so neither is crowded out.</li>
+    <li><strong>Search twice.</strong> Keywords catch exact terms and figures. Vectors catch different wording. The two rankings are merged by position.</li>
+    <li><strong>Rerank.</strong> A second model reads the question with each of the 30 best passages and keeps five.</li>
+    <li><strong>Answer or decline.</strong> The language model sees only those passages.</li>
+    <li><strong>Check in code.</strong> Citations that do not exist are removed. Figures missing from the cited passages are flagged.</li>
+  </ol>
+  <p>The choices and their costs are in the
+  <a href="https://github.com/xandie985/RAGFinanceChatBot/blob/main/docs/ARCHITECTURE.md">architecture notes</a>, and the papers behind them in the
+  <a href="https://github.com/xandie985/RAGFinanceChatBot/blob/main/docs/RESEARCH.md">research notes</a>.</p>
+</section>
+
+<section aria-labelledby="run-title">
+  <h2 id="run-title">Run it yourself</h2>
+  <p>With Docker, this starts the full app at <code>localhost:7860</code>. Search works at once; answers need a local or hosted model.</p>
+  <pre tabindex="0"><code>git clone https://github.com/xandie985/RAGFinanceChatBot.git
+cd RAGFinanceChatBot
+docker compose up --build</code></pre>
+</section>
+</main>
+
+<footer>
+  <a href="https://github.com/xandie985/RAGFinanceChatBot">Code on GitHub</a>
+  <a href="https://xandie985.github.io/">Sandeep Kumar Kushwaha</a>
+  <span>The reports belong to their companies.</span>
+</footer>
+</body>
+</html>

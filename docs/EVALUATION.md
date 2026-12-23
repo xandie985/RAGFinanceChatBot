@@ -16,7 +16,8 @@ Each answerable question lists every page that supports the answer, with a verba
 
 **How it was made.** The questions were drafted by an LLM from the report text. A script checks that every
 quote is on its cited page. A second LLM pass worked out each answer independently: it found no
-wrong values and four wording or page problems, which were fixed before any test run. The set has **not** been fully
+wrong values and four wording or page problems, which were fixed before any test run. The 14 added questions passed the same
+script but had no separate second reader. The set has **not** been fully
 checked by a person, and LLM-written questions may be easier or more regular than real ones.
 
 ## Method
@@ -88,6 +89,7 @@ to 15 passages to the model, so its "@5" means five per company. Timings in this
 | Same, 5 passages per company | 11/14 = 79% (52% to 92%) | none asked | 0/14 | 11/11 | 2/14 |
 
 The fix found more evidence and removed all wrong abstentions (3 to 0), but some of those became wrong answers. The gain in correct answers, 10 to 11, is within noise.
+Abstention on unanswerable comparisons was not measured with this setting.
 
 ## What goes wrong
 

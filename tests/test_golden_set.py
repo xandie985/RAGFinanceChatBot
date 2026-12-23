@@ -10,6 +10,7 @@ from conftest import FakeLLM
 from finrag.config import Settings
 from finrag.engine import Engine
 from finrag.evaluation.dataset import find_bad_quotes, load_golden
+from finrag.evaluation.metrics import retrieval_scores
 from finrag.index import Index, manifest_for
 from finrag.ingest import read_pages
 from finrag.models import LocalEmbedder, LocalReranker
@@ -37,23 +38,33 @@ def test_every_golden_quote_is_on_the_page_it_cites() -> None:
     assert find_bad_quotes(questions, pages) == []
 
 
-@pytest.mark.slow
-def test_real_index_and_models_find_alphabet_revenue(monkeypatch: pytest.MonkeyPatch) -> None:
+@pytest.fixture(scope="module")
+def engine() -> Engine:
     if not (INDEX / "manifest.json").exists():
         pytest.skip("data/index is missing: run `finrag ingest`")
-    hub = pytest.importorskip("huggingface_hub")
     settings = Settings(_env_file=None, reports_dir=REPORTS, index_dir=INDEX)
-    for model in (settings.embedding_model, settings.reranker_model):
-        if not isinstance(hub.try_to_load_from_cache(model, "config.json"), str):
-            pytest.skip(f"{model} is not downloaded")
-    monkeypatch.setattr(hub.constants, "HF_HUB_OFFLINE", True)
-    engine = Engine(
+    return Engine(
         settings,
         Index.load(INDEX, manifest_for(settings)),
         LocalEmbedder(settings.embedding_model),
         LocalReranker(settings.reranker_model),
         FakeLLM(),
     )
+
+
+@pytest.mark.slow
+def test_real_index_and_models_find_alphabet_revenue(engine: Engine) -> None:
     hits = engine.search("What were Alphabet's total revenues in 2023?")
     assert {hit.chunk.source for hit in hits} == {"alphabet-2023.pdf"}
     assert any("307,394" in hit.chunk.text for hit in hits)
+
+
+@pytest.mark.slow
+def test_recall_does_not_regress(engine: Engine) -> None:
+    """Measured at 0.93 on both splits; the floor leaves room for a few questions to flip."""
+    questions = [q for q in load_golden(GOLDEN) if q.type != "unanswerable"]
+    recalls = [
+        retrieval_scores(q, [hit.chunk for hit in engine.search(q.question)])["recall"]
+        for q in questions
+    ]
+    assert sum(recalls) / len(recalls) >= 0.85

@@ -26,7 +26,7 @@ def _parser() -> argparse.ArgumentParser:
     serve.add_argument("--port", type=int, default=7860)
     evaluate = commands.add_parser("eval", help="measure retrieval, and answers if asked")
     evaluate.add_argument("--answers", action="store_true", help="also score answers (needs LLM)")
-    evaluate.add_argument("--split", choices=["dev", "test"], default="test")
+    evaluate.add_argument("--split", choices=["dev", "test", "fresh"], default="test")
     evaluate.add_argument("--golden", type=Path, default=Path("eval/golden.jsonl"))
     evaluate.add_argument("--out", type=Path, default=Path("eval/results"))
     return parser

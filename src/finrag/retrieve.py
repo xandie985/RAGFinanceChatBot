@@ -26,6 +26,7 @@ class RetrievalConfig:
     ranking: Literal["dense", "bm25", "hybrid"] = "hybrid"
     route: bool = True
     rerank: bool = True
+    k_per_company: bool = True  # give each company its own k passages, not a share of k
 
 
 def companies_mentioned(query: str, titles: dict[str, str]) -> list[str]:
@@ -73,10 +74,10 @@ class Retriever:
         sources = companies_mentioned(query, self.index.titles) if config.route else []
         if not sources:
             return self._search_within(query, k, config, None)
-        # One ranked list per company, interleaved, so a comparison never loses a side.
+        # One ranked list per company, interleaved, so each side of a comparison is ranked early.
         lists = [self._search_within(query, k, config, {source}) for source in sources]
         merged = [hit for tier in zip_longest(*lists) for hit in tier if hit is not None]
-        return merged[:k]
+        return merged if config.k_per_company else merged[:k]
 
     def _search_within(
         self, query: str, k: int, config: RetrievalConfig, sources: Collection[str] | None

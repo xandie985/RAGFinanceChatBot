@@ -27,6 +27,7 @@ ANSWER_WORKERS = 4
 METRICS = ("recall", "complete", "mrr", "ndcg")
 BASELINE = "Dense only"
 FULL = "Hybrid + routing + rerank"
+FINAL = "Same, 5 passages per company"
 
 # Name, whether chunks carry the company header, and which stages run.
 ABLATION: list[tuple[str, bool, RetrievalConfig]] = [
@@ -35,8 +36,13 @@ ABLATION: list[tuple[str, bool, RetrievalConfig]] = [
     ("BM25 + header", True, RetrievalConfig("bm25", route=False, rerank=False)),
     ("Hybrid", True, RetrievalConfig("hybrid", route=False, rerank=False)),
     ("Hybrid + rerank", True, RetrievalConfig("hybrid", route=False, rerank=True)),
-    ("Hybrid + routing", True, RetrievalConfig("hybrid", route=True, rerank=False)),
-    (FULL, True, RetrievalConfig("hybrid", route=True, rerank=True)),
+    (
+        "Hybrid + routing",
+        True,
+        RetrievalConfig("hybrid", route=True, rerank=False, k_per_company=False),
+    ),
+    (FULL, True, RetrievalConfig("hybrid", route=True, rerank=True, k_per_company=False)),
+    (FINAL, True, RetrievalConfig()),
 ]
 
 Scores = dict[str, dict[str, float]]  # question id -> metric -> value
@@ -63,7 +69,8 @@ def run_evaluation(
 
     if with_answers:
         answers = {
-            name: _evaluate_answers(engine, questions, searchers[name]) for name in (BASELINE, FULL)
+            name: _evaluate_answers(engine, questions, searchers[name])
+            for name in (BASELINE, FULL, FINAL)
         }
         _write(out / f"answers-{split}", _answer_report(engine, answers), answers)
 
@@ -171,8 +178,10 @@ def _answer_report(engine: Engine, results: dict[str, list[dict[str, Any]]]) -> 
 
 
 def _rate(successes: int, total: int) -> str:
+    if total == 0:
+        return "none asked"
     low, high = wilson_interval(successes, total)
-    share = successes / total if total else 0.0
+    share = successes / total
     return f"{successes}/{total} = {share:.0%} ({low:.0%} to {high:.0%})"
 
 

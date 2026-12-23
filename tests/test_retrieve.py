@@ -68,14 +68,18 @@ def test_comparison_interleaves_both_companies(retriever: Retriever) -> None:
     ]
 
 
-def test_comparison_keeps_both_sides_when_one_company_dominates(embedder: FakeEmbedder) -> None:
+@pytest.mark.parametrize(("per_company", "expected"), [(True, (3, 1)), (False, (2, 1))])
+def test_each_company_gets_its_own_passages(
+    embedder: FakeEmbedder, per_company: bool, expected: tuple[int, int]
+) -> None:
     chunks = [make_chunk("alphabet-2023.pdf", p, "cloud revenue growth") for p in range(1, 9)]
     chunks.append(make_chunk("microsoft-2023.pdf", 1, "unrelated text"))
     hits = Retriever(Index.build(chunks, embedder), embedder).search(
-        "Alphabet and Microsoft cloud revenue growth", k=3
+        "Alphabet and Microsoft cloud revenue growth", 3, RetrievalConfig(k_per_company=per_company)
     )
-    assert "microsoft-2023.pdf" in [hit.chunk.source for hit in hits]
-    assert len(hits) == 3
+    sources = [hit.chunk.source for hit in hits]
+    counts = sources.count("alphabet-2023.pdf"), sources.count("microsoft-2023.pdf")
+    assert counts == expected
 
 
 def test_reranker_reorders_and_sets_the_scores(index: Index, embedder: FakeEmbedder) -> None:

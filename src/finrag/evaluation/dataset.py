@@ -10,7 +10,7 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 QuestionType = Literal["lookup", "table", "paraphrase", "multi", "unanswerable"]
-Split = Literal["dev", "test"]
+Split = Literal["dev", "test", "fresh"]  # fresh: written after test results were seen
 
 
 class Evidence(BaseModel):

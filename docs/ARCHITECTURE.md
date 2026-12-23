@@ -15,7 +15,7 @@ flowchart LR
         Route --> B[BM25 top 30]
         D --> RRF[Reciprocal rank fusion]
         B --> RRF
-        RRF --> CE[Cross-encoder rerank] --> Top[Top 5 passages]
+        RRF --> CE[Cross-encoder rerank] --> Top[Top 5 passages<br/>per company]
         Top --> LLM[LLM: answer from<br/>passages or abstain]
         LLM --> V[Check citations<br/>and figures]
         V --> A[Answer, sources, warnings]
@@ -61,9 +61,9 @@ it is. The header adds that to both indexes. *Cost:* it relies on a sensible fil
 **Routing by company name.** All three reports use near-identical wording, so similarity alone mixes
 companies. If a question names companies, each one gets its own search and the results are
 interleaved. It is a rule, not a model: instant and testable, but it misses names that are not in the
-file name or the small alias list. In the evaluation it helped overall but did not fix
-cross-company questions: five passages shared between two or three companies is too few. Giving each
-company its own five is the obvious next experiment.
+file name or the small alias list. Each company gets its own five passages. At first
+five were shared, and the evaluation showed that was too few for comparisons
+([details](EVALUATION.md)). *Cost:* a three-company question sends 15 passages to the model.
 
 **Verification in code, not by a second LLM.** Citations to passages that do not exist are removed.
 Figures that are not in the cited passages are flagged, allowing for unit changes and rounding. It is free and

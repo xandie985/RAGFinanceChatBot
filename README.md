@@ -9,6 +9,8 @@ answers that cite the exact page. If the reports do not contain the answer, it s
 - **Local by default:** search runs on your machine with no API key. Answers use any
   OpenAI-compatible model, local or hosted.
 
+![A comparison answered with citations, next to its source passages](docs/demo.jpg)
+
 ## Results
 
 Held-out test split, 41 answerable questions. A passage counts only if it is on an evidence page *and*
@@ -61,7 +63,7 @@ uv run finrag search "What were NVIDIA's total audit fees in fiscal 2023?"
 `ingest` downloads two small models (about 220 MB) on first use and builds the index. `search` works without a language model.
 
 For written answers, start any OpenAI-compatible server or use a hosted one. Copy `.env.example` to
-`.env` and fill in one block (llama.cpp, Ollama, OpenAI or Groq). Then open the web interface at
+`.env` and fill in one block (llama.cpp, Ollama, OpenAI or Groq). For local reasoning models, turn thinking off, or answers can hit the 120-second limit. Then open the web interface at
 <http://127.0.0.1:7860>:
 
 ```bash

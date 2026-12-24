@@ -29,7 +29,7 @@ from finrag.index import Index, manifest_for
 from finrag.llm import OpenAICompatibleModel
 from finrag.recheck import disputed_figures
 from finrag.schema import Hit
-from finrag.verify import unsupported_numbers
+from finrag.verify import check_citations, unsupported_numbers
 
 HERE = Path(__file__).parent
 FIGURE = re.compile(r"(?<![\d.,])\d{1,3}(?:,\d{3})+(?![\d,]|\.\d)|(?<![\d.,])\d+\.\d+(?![\d,])")
@@ -111,7 +111,12 @@ def main(split: str, recorded: bool) -> None:
     for kind in ("wrong", "swapped", "right"):
         rows = [(c, r) for c, r in zip(cases, results, strict=True) if c["kind"] == kind]
         flagged = sum(bool(r) for _, r in rows)
-        texts = [[h.chunk.text for h in c["hits"]] for c, _ in rows]
+        # The figure check in the app compares with the cited passages only.
+        cited = [check_citations(c["answer"], len(c["hits"]))[1] for c, _ in rows]
+        texts = [
+            [c["hits"][n - 1].chunk.text for n in numbers]
+            for (c, _), numbers in zip(rows, cited, strict=True)
+        ]
         by_figure = sum(
             bool(unsupported_numbers(c["answer"], c["question"], t))
             for (c, _), t in zip(rows, texts, strict=True)

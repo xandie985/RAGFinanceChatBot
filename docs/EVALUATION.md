@@ -129,7 +129,7 @@ Real mistakes are rare, so each right answer also got a wrong twin where possibl
 
 | Second reader | Real mistakes caught | Swapped figures caught | False alarms |
 |---|---|---|---|
-| None (the figure check alone) | 0/7 | 0/31 | 1/59 |
+| None (the figure check alone) | 0/7 | 2/31 | 3/59 |
 | Qwen3.5-9B, the model that wrote the answers | 2/7 | 30/31 | 3/59 |
 | Claude Sonnet 5.6 | 6/7 | 31/31 | 0/59 |
 

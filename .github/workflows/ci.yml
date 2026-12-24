@@ -27,7 +27,7 @@ jobs:
           version: "0.11.28"
           python-version: ${{ matrix.python-version }}
           enable-cache: true
-      - run: uv sync --locked
+      - run: uv sync --locked --extra guardrails
       - run: uv run ruff check
       - run: uv run ruff format --check
       - run: uv run mypy
@@ -51,6 +51,8 @@ jobs:
       - run: uv sync --locked
       - run: uv run finrag ingest
       - run: uv run pytest -m slow
+      - run: uv run --locked --group ragas python eval/ragas_eval.py score
+      - run: git diff --exit-code eval/ragas
 
   docker:
     runs-on: ubuntu-latest

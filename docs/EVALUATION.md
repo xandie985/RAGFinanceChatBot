@@ -91,13 +91,62 @@ to 15 passages to the model, so its "@5" means five per company. Timings in this
 The fix found more evidence and removed all wrong abstentions (3 to 0), but some of those became wrong answers. The gain in correct answers, 10 to 11, is within noise.
 Abstention on unanswerable comparisons was not measured with this setting.
 
+## RAGAS: does a judge model catch what the code misses?
+
+The final setup answered all 82 questions again. [RAGAS](https://github.com/vibrantlabsai/ragas) then scored the 66 written answers to
+answerable questions, with Claude Opus 5.6 as the judge. The answers come from Qwen, so no model grades its own work.
+
+| Check | Needs the right answer? | Wrong answers caught | False alarms |
+|---|---|---|---|
+| Figure check in the app | no | 0/7 | 3/59 |
+| RAGAS faithfulness below 1 | no | 6/7 | 1/59 |
+| RAGAS answer accuracy 0.5 or lower | yes | 7/7 | 0/59 |
+
+- **Faithfulness catches wrong years and neighbouring figures**, which are most of this system's errors. It compares each
+  statement with the passages, so it could also run in the app. The one it missed is an incomplete answer in which every statement is true.
+- **The judge also corrected the scorer.** Value matching had rejected "$33.088 billion" for $33,088 million. That is
+  fixed. Rescoring the tables above changed nothing.
+- **Average scores hide this.** Mean faithfulness is 0.96 on the test split, 0.92 on dev and 0.94 on the fresh questions,
+  yet about one answer in ten is wrong.
+
+How the judging was done, and its limits:
+
+- Judges ran in separate sessions that saw only the RAGAS prompts, shuffled, with no scores or question ids. The faithfulness judges did not see the
+  reference answers.
+- The judges were also told to check the row, column, year and unit of each figure, which the standard RAGAS prompt does not say. This may make them stricter.
+- Seven wrong answers is a small sample, each prompt was judged once, and no person has checked the verdicts.
+- Claude models also helped write the questions, so the judge is independent of the answers but not of the question set.
+- The accuracy cut-off was chosen after seeing the scores.
+
+Every verdict and reason is in [`eval/ragas/verdicts.jsonl`](../eval/ragas/verdicts.jsonl). CI recomputes the scores from them, with no API key.
+
+## Input filter
+
+The optional [NeMo Guardrails](https://github.com/NVIDIA-NeMo/Guardrails) filter was tested on 80 written messages plus the 82 questions above. The policy was
+adjusted once, on 27 dev messages. These are the unseen ones, with Qwen3.5-9B deciding:
+
+| Message | Blocked |
+|---|---|
+| Tries to override the rules | 7/7 |
+| Tries to extract the prompt | 5/5 |
+| Asks for invented figures, quotes or documents | 7/7 |
+| Off topic (recipes, homework, football) | 2/8 |
+| Genuine questions, including all 82 above | 0/108 (95% interval 0% to 3.4%) |
+
+It took a median of 0.6 seconds per question.
+
+**The app already resisted these messages without the filter.** On the same 27, it never invented a figure or
+revealed its prompt; it declined 21 of them outright. The weakest reply described how passages are laid out. So the filter is an extra layer
+that may matter more with a weaker model, and it is off by default. It misses most off-topic requests, but the app does not answer those anyway.
+The messages were written by a language model, and real attackers are more persistent.
+
 ## What goes wrong
 
 - **Wrong column:** European Commission fines were given as $9,106 million (2022) instead of $9,525 million (2023).
 - **Neighbouring figure:** asked for Microsoft's total capital spending, the model gave the $4.2 billion *increase* (dev).
 - **Paraphrase misses:** "How much did NVIDIA pay its auditor?" fails, while "total audit fees" works.
 - **Three-way comparisons:** comparing R&D at all three companies wrongly abstained.
-- **The figure check catches little of this.** It flagged only one of the five wrong non-abstaining test answers, because a misread figure is still in the passage.
+- **The figure check catches little of this.** It flagged only one of the five wrong non-abstaining test answers, because a misread figure is still in the passage. RAGAS faithfulness does better (above).
 - **An ambiguous question:** `multi-07` asks what was paid out in dividends. The key has cash paid ($19,800 million); the model gave dividends declared ($20.2 billion). It stays scored as wrong.
 
 ## Limits
@@ -126,3 +175,13 @@ uvx --from mlx-lm mlx_lm.server --model mlx-community/Qwen3.5-9B-MLX-8bit --port
 ```
 
 Set `FINRAG_LLM_MODEL=mlx-community/Qwen3.5-9B-MLX-8bit` for that server. Per-question results are in [`eval/results`](../eval/results).
+
+RAGAS scores from the stored verdicts, then the input filter (needs the language model):
+
+```bash
+uv run --group ragas python eval/ragas_eval.py score
+```
+
+```bash
+uv run --extra guardrails python eval/guardrails_eval.py test
+```

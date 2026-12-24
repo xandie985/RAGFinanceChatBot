@@ -11,7 +11,7 @@ from typing import Any
 
 import gradio as gr
 
-from finrag.engine import Engine, Turn
+from finrag.engine import BLOCKED, Engine, Turn
 from finrag.llm import LLMError
 from finrag.schema import Answer, Hit
 
@@ -130,6 +130,9 @@ def _respond(
     failure: LLMError | None = None
     standalone = question
     try:
+        if not engine.allows(question):
+            yield show(BLOCKED, NO_PASSAGES)
+            return
         standalone = engine.standalone_question(question, history)
     except LLMError as error:
         failure = error

@@ -156,6 +156,8 @@ def test_ndcg_stays_at_one_when_one_chunk_holds_both_facts() -> None:
     [
         ("$307.4 billion, 182,502 staff", False, True),
         ("307,394 million and 182,502", False, True),
+        ("$307.394 billion and 182,502", False, True),
+        ("$307.395 billion and 182,502", False, False),
         ("$307.4 billion", False, False),
         ("182,502", False, False),
         ("307.4 and 182,502", True, False),

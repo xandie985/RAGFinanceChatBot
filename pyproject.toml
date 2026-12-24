@@ -16,11 +16,15 @@ dependencies = [
     "torch>=2.4",  # listed so that [tool.uv.sources] can pick the CPU build on Linux
 ]
 
+[project.optional-dependencies]
+guardrails = ["nemoguardrails>=0.25"]
+
 [project.scripts]
 finrag = "finrag.cli:main"
 
 [dependency-groups]
 dev = ["mypy>=1.11", "pytest>=8.3", "pytest-cov>=5.0", "ruff>=0.6"]
+ragas = ["ragas>=0.4.4"]
 
 # Linux (Docker, CI) gets CPU-only torch: the CUDA wheels add gigabytes and are not used.
 [[tool.uv.index]]
@@ -49,7 +53,7 @@ select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
 files = ["src/finrag"]
 strict = true
 [[tool.mypy.overrides]]
-module = ["rank_bm25.*", "sentence_transformers.*", "gradio.*"]
+module = ["rank_bm25.*", "sentence_transformers.*", "gradio.*", "nemoguardrails.*"]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]

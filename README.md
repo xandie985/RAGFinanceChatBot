@@ -8,6 +8,8 @@ answers that cite the exact page. If the reports do not contain the answer, it s
 - **Hybrid retrieval:** BM25 and dense search, rank fusion, company routing, cross-encoder reranking.
 - **Checked answers:** made-up citations are removed, and figures missing from the cited passages are flagged.
 - **Measured:** 82 questions with page-level evidence, a held-out test split and an ablation of every stage.
+- **Judged with RAGAS:** faithfulness scoring caught 6 of 7 wrong answers that the built-in figure check missed.
+- **Optional guardrails:** NeMo Guardrails can screen questions for prompt injection before anything is searched.
 - **Local by default:** search runs on your machine with no API key. Answers use any
   OpenAI-compatible model, local or hosted.
 
@@ -38,6 +40,8 @@ What this shows, and what it does not:
 - **The company header is the best value:** recall rose from 0.59 to 0.74 at almost no cost. Reranking adds more, but takes about 300 ms.
 - **Comparisons were the weak spot.** Four of the six wrong answers were cross-company questions, so each company now gets its own
   five passages. On 14 new cross-company questions, all evidence was found for 86% instead of 71%. Correct answers rose only from 10 to 11.
+- **A judge model catches what code cannot.** With Claude Opus 5.6 as judge, RAGAS faithfulness flagged 6 of 7 wrong answers and 1 of 59 right
+  ones. The app's own figure check flagged none of the 7, because a figure from the wrong year is still in the passage.
 - **The sample is small.** Neighbouring rows are not reliably different from each other.
 
 Method, full tables and limits: [docs/EVALUATION.md](docs/EVALUATION.md).
@@ -72,6 +76,9 @@ For written answers, start any OpenAI-compatible server or use a hosted one. Cop
 uv run finrag serve
 ```
 
+To screen questions with NeMo Guardrails, run `uv sync --extra guardrails` and set `FINRAG_GUARDRAILS=true`. In testing it blocked 19 of 19
+attacks and none of 108 genuine questions, but only 2 of 8 off-topic requests. The app resisted those attacks without it too, so it is off by default.
+
 With Docker, the models and index are built into the image:
 
 ```bash
@@ -82,7 +89,7 @@ docker compose up --build
 
 ```mermaid
 flowchart LR
-    Q[Question] --> R[Route by<br/>company]
+    Q[Question] --> G[Optional<br/>input filter] --> R[Route by<br/>company]
     R --> D[Dense search] --> F[Rank fusion]
     R --> B[BM25] --> F
     F --> C[Cross-encoder<br/>rerank] --> L[LLM answers from<br/>5 passages per company<br/>or abstains]

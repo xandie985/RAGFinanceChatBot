@@ -38,4 +38,5 @@ class Answer:
     hits: list[Hit]
     cited: list[int] = field(default_factory=list)  # 1-based positions in ``hits``
     abstained: bool = False
+    blocked: bool = False  # stopped by the input filter, before any search
     warnings: list[str] = field(default_factory=list)

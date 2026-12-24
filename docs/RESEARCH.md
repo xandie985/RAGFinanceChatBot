@@ -18,6 +18,8 @@ Numbers below come from the cited sources, not from this project; "(abstract onl
 | Put the best evidence where the model uses it | [Liu et al., Lost in the Middle](https://arxiv.org/abs/2307.03172) (abstract only) | Models used information at the start or end of long contexts better than in the middle. | Reranking keeps the context short. No special reordering is claimed. |
 | Retrieval metrics and ablations | [Wang et al.](https://arxiv.org/html/2407.01219) | Compared RAG modules one at a time; recommended hybrid search with HyDE for quality and plain hybrid for efficiency. | Recall@5, all-evidence@5, MRR and nDCG on passages that hold the evidence, an ablation table, value-match correctness and abstention rate. |
 | Paired bootstrap confidence intervals | [Urbano et al.](https://arxiv.org/pdf/1905.11096) | For significance testing, the bootstrap-shift test leaned toward small p-values; t-test and permutation test held error rates well. | Intervals on paired per-question differences. Read borderline results with caution (see below). |
+| Faithfulness scored by a judge model | [Es et al., RAGAS](https://arxiv.org/abs/2309.15217) (abstract only) | Automated scoring of RAG answers, without needing reference answers. | Used offline with stored verdicts, next to value matching. Results are in [EVALUATION.md](EVALUATION.md). |
+| Programmable input rails | [Rebedea et al., NeMo Guardrails](https://arxiv.org/abs/2310.10501) (abstract only) | A toolkit that adds user-defined, model-independent rails to LLM apps at run time. | One optional input rail with our own policy. No dialogue or output rails. |
 | Exact vector search | Engineering choice | Not a research claim. | About 1,600 chunks: brute force is fast enough and adds no approximation error. |
 
 ## Considered, not implemented
@@ -28,11 +30,11 @@ Numbers below come from the cited sources, not from this project; "(abstract onl
 | HyDE | [Gao et al.](https://arxiv.org/abs/2212.10496) (abstract only) | Embeds a model-written hypothetical answer; helps zero-shot retrieval. | Extra LLM call per query, and invented figures could steer retrieval. |
 | Trained query rewriting | [Ma et al.](https://arxiv.org/abs/2305.14283) (abstract only) | A trained rewriter improved QA over plain retrieve-then-read. | Needs a trained rewriter. We only rewrite follow-up questions, with a prompt. |
 | LLM query decomposition | [Ammann et al.](https://arxiv.org/abs/2507.00355) (abstract only) | On multi-hop sets, MRR@10 rose 36.7% and answer F1 11.6%. | [Wang et al.](https://arxiv.org/html/2407.01219) saw it hurt on TREC DL, so it should be gated to multi-part questions. We do the cheap part: one search per company named in the question. |
-| RAGAS, ARES | [Es et al.](https://arxiv.org/abs/2309.15217), [Saad-Falcon et al.](https://arxiv.org/abs/2311.09476) (both abstract only) | Automated scoring of context relevance and faithfulness; ARES corrects its judges with a few hundred human labels. | Adds model-judge noise. Page labels and value matching are easier to audit at this size. |
+| ARES | [Saad-Falcon et al.](https://arxiv.org/abs/2311.09476) (abstract only) | Corrects its judge models with a few hundred human labels. | We have no human labels yet. |
 | GraphRAG | [Edge et al.](https://arxiv.org/abs/2404.16130) (abstract only) | Better coverage on corpus-wide summary questions, on datasets of about 1M tokens. | Our questions target specific facts; LLM graph indexing is extra cost. |
 | Visual page retrieval | [Faysse et al., ColPali](https://arxiv.org/abs/2407.01449) (abstract only) | Retrieves page images directly, keeping tables and layout. | Heavier model and index; first measure how often text extraction actually fails. |
 | Agentic and hierarchical retrieval | [Lumer et al.](https://arxiv.org/abs/2511.18177), [Choe et al.](https://arxiv.org/abs/2505.20368) (both abstract only) | Preprint: agentic vector RAG won 68% of LLM-judged comparisons against tree navigation. HiREC picks documents first to cope with near-duplicate filing text. | Built for hundreds or more filings; we have three, and agent loops are harder to evaluate. |
-| Public finance benchmarks | [FinanceBench](https://arxiv.org/abs/2311.11944), [FinQA](https://arxiv.org/abs/2109.00122) (both abstract only) | GPT-4-Turbo with retrieval failed or refused on 81% of FinanceBench questions. FinQA showed models well behind experts on numerical reasoning. | Their documents differ from ours, so a small hand-checked set is used instead. |
+| Public finance benchmarks | [FinanceBench](https://arxiv.org/abs/2311.11944), [FinQA](https://arxiv.org/abs/2109.00122) (both abstract only) | GPT-4-Turbo with retrieval failed or refused on 81% of FinanceBench questions. FinQA showed models well behind experts on numerical reasoning. | Their documents differ from ours, so a small purpose-made set is used instead. |
 
 ## Future scope
 
@@ -46,7 +48,7 @@ Tune on the dev split, report on the test split. Effort: S, M, L.
 | 4 | Decompose questions that ask for several facts | Routing splits by company, not by metric | [Ammann et al.](https://arxiv.org/abs/2507.00355) | M | All-evidence recall@k on `multi` questions |
 | 5 | LLM-written chunk context | Header says nothing about section or table | [Anthropic](https://www.anthropic.com/news/contextual-retrieval) | S | New ablation row: recall@k and MRR against the header-only version |
 | 6 | Long-context baseline (no retrieval) | Shows whether RAG is justified at this size. Anthropic suggests it under 200k tokens; count ours first | [Anthropic](https://www.anthropic.com/news/contextual-retrieval) | S | Correctness, abstention, cost and latency side by side |
-| 7 | Claim-level faithfulness judge, checked against human labels | A valid citation may not support its sentence | [ARES](https://arxiv.org/abs/2311.09476), [Ragas](https://arxiv.org/abs/2309.15217) | M | Agreement with hand labels before the score is trusted |
+| 7 | Run the faithfulness check in the app, with a local judge, after checking it against human labels | It worked offline ([EVALUATION.md](EVALUATION.md)), but with a large hosted model | [ARES](https://arxiv.org/abs/2311.09476), [Ragas](https://arxiv.org/abs/2309.15217) | M | Agreement with hand labels, added delay, false warnings |
 | 8 | Visual page retrieval | Facts in charts and complex layouts | [ColPali](https://arxiv.org/abs/2407.01449) | L | Page recall on `table` questions the text pipeline misses |
 
 ## What the literature warns about
@@ -78,6 +80,7 @@ Tune on the dev split, report on the test split. Effort: S, M, L.
 - Lumer et al. Rethinking Retrieval: From Traditional RAG to Agentic and Non-Vector Reasoning Systems in the Financial Domain. arXiv 2025. <https://arxiv.org/abs/2511.18177>
 - Ma et al. Query Rewriting for Retrieval-Augmented Large Language Models. EMNLP 2023. <https://arxiv.org/abs/2305.14283>
 - Nogueira, Cho. Passage Re-ranking with BERT. arXiv 2019. <https://arxiv.org/abs/1901.04085>
+- Rebedea et al. NeMo Guardrails: A Toolkit for Controllable and Safe LLM Applications with Programmable Rails. EMNLP 2023 (demo). <https://arxiv.org/abs/2310.10501>
 - Robertson, Zaragoza. The Probabilistic Relevance Framework: BM25 and Beyond. Foundations and Trends in IR, 2009. <https://staff.city.ac.uk/~sbrp622/papers/foundations_bm25_review.pdf>
 - Saad-Falcon et al. ARES: An Automated Evaluation Framework for RAG Systems. NAACL 2024. <https://arxiv.org/abs/2311.09476>
 - Urbano, Lima, Hanjalic. Statistical Significance Testing in Information Retrieval. SIGIR 2019. <https://arxiv.org/abs/1905.11096>

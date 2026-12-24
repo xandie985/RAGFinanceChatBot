@@ -33,6 +33,8 @@ class Settings(BaseSettings):
     llm_temperature: float | None = 0.0
     llm_max_tokens: int | None = 700
 
+    guardrails: bool = Field(default=False, description="Screen questions first (guard.py)")
+
     @model_validator(mode="after")
     def _overlap_smaller_than_chunk(self) -> Settings:
         if self.chunk_overlap >= self.chunk_size:

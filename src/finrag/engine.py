@@ -6,6 +6,7 @@ from collections.abc import Iterable, Sequence
 from pathlib import Path
 
 from finrag.config import Settings
+from finrag.guard import Guard, NemoGuard
 from finrag.index import Index, manifest_for
 from finrag.ingest import load_chunks
 from finrag.llm import ChatModel, OpenAICompatibleModel
@@ -15,6 +16,7 @@ from finrag.schema import Answer, Hit
 from finrag.verify import check_citations, unsupported_numbers
 
 ABSTAIN = "NOT_IN_REPORTS"
+BLOCKED = "I can only answer questions about companies and their reports."
 
 SYSTEM_PROMPT = f"""You answer questions about company annual reports for a financial analyst.
 
@@ -49,33 +51,40 @@ class Engine:
         embedder: Embedder,
         reranker: Reranker | None,
         llm: ChatModel,
+        guard: Guard | None = None,
     ) -> None:
         self.settings = settings
         self.index = index
         self.embedder = embedder
         self.reranker = reranker
         self.llm = llm
+        self.guard = guard
         self.retriever = Retriever(index, embedder, reranker, settings.candidates)
 
     @classmethod
     def from_settings(cls, settings: Settings) -> Engine:
         index = Index.load(settings.index_dir, manifest_for(settings))
+        llm = OpenAICompatibleModel(settings)
         return cls(
             settings,
             index,
             LocalEmbedder(settings.embedding_model),
             LocalReranker(settings.reranker_model),
-            OpenAICompatibleModel(settings),
+            llm,
+            NemoGuard(llm) if settings.guardrails else None,
         )
 
     def with_reports(self, paths: Iterable[Path]) -> Engine:
         """Return a new engine that also searches the given PDFs. This one is unchanged."""
         chunks = load_chunks(paths, self.settings.chunk_size, self.settings.chunk_overlap)
         index = self.index.extended(chunks, self.embedder)
-        return Engine(self.settings, index, self.embedder, self.reranker, self.llm)
+        return Engine(self.settings, index, self.embedder, self.reranker, self.llm, self.guard)
 
     def search(self, question: str, config: RetrievalConfig | None = None) -> list[Hit]:
         return self.retriever.search(question, self.settings.top_k, config)
+
+    def allows(self, question: str) -> bool:
+        return self.guard is None or self.guard.allows(question)
 
     def standalone_question(self, question: str, history: Sequence[Turn]) -> str:
         """Resolve follow-ups such as "and Microsoft?" before searching."""
@@ -103,5 +112,7 @@ class Engine:
         return Answer(text=text, hits=hits, cited=cited, warnings=warnings)
 
     def ask(self, question: str, history: Sequence[Turn] = ()) -> Answer:
+        if not self.allows(question):
+            return Answer(text=BLOCKED, hits=[], blocked=True)
         standalone = self.standalone_question(question, history)
         return self.answer(standalone, self.search(standalone))

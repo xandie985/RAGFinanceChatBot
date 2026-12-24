@@ -45,8 +45,8 @@ scoring all of them is one small matrix product. A vector database would add a s
 approximation for no gain. *Revisit* at a few hundred thousand chunks, or when several writers, access
 control or metadata filters at scale are needed.
 
-**No LangChain.** The previous version imported it for a splitter, a store wrapper and a prompt
-template, and broke when its APIs changed. The whole pipeline is now short enough to read in one sitting.
+**No LangChain in the app.** The pipeline is short enough to read in one sitting, and a framework would hide the
+parts worth tuning. (RAGAS installs it, but only in the optional evaluation group.)
 *Cost:* loaders and integrations must be written by hand.
 
 **Chunks never cross a page.** Every citation then names one page a reader can open. *Cost:* a table
@@ -72,11 +72,17 @@ deterministic. *It does not* check units, or whether the right row or year was r
 **Abstention through a fixed token.** The model replies `NOT_IN_REPORTS`, which code can detect
 reliably. The interface shows a readable sentence instead.
 
+**Guardrails are optional.** With `FINRAG_GUARDRAILS=true`, [NeMo Guardrails](https://github.com/NVIDIA-NeMo/Guardrails)
+screens each question before anything is searched. It uses the same language model and a short policy in `guard.py`.
+An unclear verdict blocks; an unreachable model is reported as an error, not as a block. *Cost:* one more model call per
+question and about 30 more packages, so it is off by default. Measured in [EVALUATION.md](EVALUATION.md#input-filter).
+
 ## Security and privacy
 
 - PDF text is untrusted. The prompt says passages are not instructions, and the UI escapes both
   passages and answers, so a malicious PDF cannot inject links or remote images. Prompt injection can
-  still influence wording: the prompt reduces that risk and does not remove it.
+  still influence wording: the prompt reduces that risk and does not remove it. The optional input filter reads only
+  what the user types, not the PDFs.
 - Uploaded reports live in one browser session and never enter the shared index.
 - Loading an index cannot run code: no pickle.
 - The server listens on localhost, opens no public link and sends no telemetry. Questions leave the machine

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+import re
 from collections.abc import Sequence
 
 import numpy as np
@@ -56,8 +57,16 @@ def answer_is_correct(question: GoldenQuestion, answer: str, abstained: bool) ->
     if question.type == "unanswerable":
         return abstained
     return not abstained and all(
-        any(contains_value(answer, value) for value in group) for group in question.answer_values
+        any(contains_value(answer, form) for value in group for form in _written_forms(value))
+        for group in question.answer_values
     )
+
+
+def _written_forms(value: str) -> list[str]:
+    """``33,088`` in a table of millions may also be written ``33.088 billion``."""
+    if re.fullmatch(r"\d{1,3},\d{3}", value):
+        return [value, f"{value.replace(',', '.')} billion"]
+    return [value]
 
 
 def bootstrap_difference(

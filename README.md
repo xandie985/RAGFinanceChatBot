@@ -134,3 +134,7 @@ Pushing to `main` publishes it.
 ## Data
 
 The reports in `data/reports` belong to their companies and are included for research and demonstration.
+
+## Licence
+
+The code is under the [MIT licence](LICENSE). It does not cover the annual reports in `data/reports`.

@@ -48,7 +48,7 @@ Tune on the dev split, report on the test split. Effort: S, M, L.
 | 4 | Decompose questions that ask for several facts | Routing splits by company, not by metric | [Ammann et al.](https://arxiv.org/abs/2507.00355) | M | All-evidence recall@k on `multi` questions |
 | 5 | LLM-written chunk context | Header says nothing about section or table | [Anthropic](https://www.anthropic.com/news/contextual-retrieval) | S | New ablation row: recall@k and MRR against the header-only version |
 | 6 | Long-context baseline (no retrieval) | Shows whether RAG is justified at this size. Anthropic suggests it under 200k tokens; count ours first | [Anthropic](https://www.anthropic.com/news/contextual-retrieval) | S | Correctness, abstention, cost and latency side by side |
-| 7 | Run the faithfulness check in the app, with a local judge, after checking it against human labels | It worked offline ([EVALUATION.md](EVALUATION.md)), but with a large hosted model | [ARES](https://arxiv.org/abs/2311.09476), [Ragas](https://arxiv.org/abs/2309.15217) | M | Agreement with hand labels, added delay, false warnings |
+| 7 | Extend the second reading from figures to names and reasons, and test smaller local checkers | Only figures are reread, and the checker that works is a large hosted model | [Ragas](https://arxiv.org/abs/2309.15217) | M | Real mistakes caught, false alarms, added delay |
 | 8 | Visual page retrieval | Facts in charts and complex layouts | [ColPali](https://arxiv.org/abs/2407.01449) | L | Page recall on `table` questions the text pipeline misses |
 
 ## What the literature warns about

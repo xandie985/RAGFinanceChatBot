@@ -9,6 +9,7 @@ answers that cite the exact page. If the reports do not contain the answer, it s
 - **Checked answers:** made-up citations are removed, and figures missing from the cited passages are flagged.
 - **Measured:** 82 questions with page-level evidence, a held-out test split and an ablation of every stage.
 - **Judged with RAGAS:** faithfulness scoring caught 6 of 7 wrong answers that the built-in figure check missed.
+- **Optional second reading:** a stronger model rereads each figure without seeing the first answer. It caught 6 of 7 real mistakes with no false alarms.
 - **Optional guardrails:** NeMo Guardrails can screen questions for prompt injection before anything is searched.
 - **Local by default:** search runs on your machine with no API key. Answers use any
   OpenAI-compatible model, local or hosted.
@@ -76,6 +77,9 @@ For written answers, start any OpenAI-compatible server or use a hosted one. Cop
 uv run finrag serve
 ```
 
+To have figures read twice, set `FINRAG_RECHECK_MODEL` to a stronger model than the one that answers (see `.env.example`). Using the same
+model twice does not work: it repeats its own mistakes ([results](docs/EVALUATION.md#second-reading-can-the-app-catch-its-own-mistakes)).
+
 To screen questions with NeMo Guardrails, run `uv sync --extra guardrails` and set `FINRAG_GUARDRAILS=true`. In testing it blocked 19 of 19
 attacks and none of 108 genuine questions, but only 2 of 8 off-topic requests. The app resisted those attacks without it too, so it is off by default.
 
@@ -93,7 +97,7 @@ flowchart LR
     R --> D[Dense search] --> F[Rank fusion]
     R --> B[BM25] --> F
     F --> C[Cross-encoder<br/>rerank] --> L[LLM answers from<br/>5 passages per company<br/>or abstains]
-    L --> V[Check citations<br/>and figures] --> A[Cited answer]
+    L --> V[Check citations<br/>and figures] --> S[Optional<br/>second reading] --> A[Cited answer]
 ```
 
 The design, its trade-offs and the security notes are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
@@ -123,7 +127,8 @@ Pushing to `main` publishes it.
 ## Limitations
 
 - Three reports, one language, text only: charts and scanned pages are not read.
-- Figures are checked, but not their units, or whether the right row or year was used.
+- By default, figures are checked only for being in the cited passages, not for the right row, year or unit. The optional second reading covers those,
+  but needs a stronger model.
 - No authentication or rate limiting. It is a demo, not a service.
 
 ## Data

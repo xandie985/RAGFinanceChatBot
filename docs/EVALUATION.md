@@ -103,7 +103,7 @@ answerable questions, with Claude Opus 5.6 as the judge. The answers come from Q
 | RAGAS answer accuracy 0.5 or lower | yes | 7/7 | 0/59 |
 
 - **Faithfulness catches wrong years and neighbouring figures**, which are most of this system's errors. It compares each
-  statement with the passages, so it could also run in the app. The one it missed is an incomplete answer in which every statement is true.
+  statement with the passages, so it needs no answer key. The next section brings that idea into the app. The one it missed is an incomplete answer in which every statement is true.
 - **The judge also corrected the scorer.** Value matching had rejected "$33.088 billion" for $33,088 million. That is
   fixed. Rescoring the tables above changed nothing.
 - **Average scores hide this.** Mean faithfulness is 0.96 on the test split, 0.92 on dev and 0.94 on the fresh questions,
@@ -119,6 +119,33 @@ How the judging was done, and its limits:
 - The accuracy cut-off was chosen after seeing the scores.
 
 Every verdict and reason is in [`eval/ragas/verdicts.jsonl`](../eval/ragas/verdicts.jsonl). CI recomputes the scores from them, with no API key.
+
+## Second reading: can the app catch its own mistakes?
+
+With `FINRAG_RECHECK_MODEL` set, the app blanks out the figures in an answer, asks that model to fill the blanks from the passages,
+and compares the two readings in code. The model never sees the first reading. If they differ, the user sees both.
+
+Real mistakes are rare, so each right answer also got a wrong twin where possible: one figure was swapped for its neighbour in the same table row.
+
+| Second reader | Real mistakes caught | Swapped figures caught | False alarms |
+|---|---|---|---|
+| None (the figure check alone) | 0/7 | 0/31 | 1/59 |
+| Qwen3.5-9B, the model that wrote the answers | 2/7 | 30/31 | 3/59 |
+| Claude Sonnet 5.6 | 6/7 | 31/31 | 0/59 |
+
+- **A model does not reliably catch its own mistakes.** Qwen finds figures that someone else swapped, but reads the same passage wrongly twice.
+  One of its two catches was only a rounding difference.
+  Testing on swapped figures alone would have hidden this. So the check needs a second model, and is off unless you name one.
+- **Hiding the figure helps.** Asked directly whether each claim was right, Qwen caught 3 of 6 swapped dev figures. Filling blanks, it caught 6 of 6.
+- The mistake Sonnet missed has no wrong figure: the answer says that a date is missing.
+
+Limits:
+
+- Seven real mistakes is a small sample, and they come from one answering model.
+- The prompt and parsing were revised after a first run on the test questions showed false alarms, so these numbers are not from a fully held-out test. The first
+  version, with Qwen, caught 1 of 6 real test mistakes with 7 false alarms in 48.
+- Sonnet answered the prompts in batches in three separate sessions, not through the app's API client. Its replies are stored, and CI recomputes the result.
+- Only figures are checked, not names or reasons. Each answer needs one more model call (about 10 seconds with Qwen here).
 
 ## Input filter
 
@@ -146,7 +173,7 @@ The messages were written by a language model, and real attackers are more persi
 - **Neighbouring figure:** asked for Microsoft's total capital spending, the model gave the $4.2 billion *increase* (dev).
 - **Paraphrase misses:** "How much did NVIDIA pay its auditor?" fails, while "total audit fees" works.
 - **Three-way comparisons:** comparing R&D at all three companies wrongly abstained.
-- **The figure check catches little of this.** It flagged only one of the five wrong non-abstaining test answers, because a misread figure is still in the passage. RAGAS faithfulness does better (above).
+- **The figure check catches little of this.** It flagged only one of the five wrong non-abstaining test answers, because a misread figure is still in the passage. A second reading by a stronger model does better (above).
 - **An ambiguous question:** `multi-07` asks what was paid out in dividends. The key has cash paid ($19,800 million); the model gave dividends declared ($20.2 billion). It stays scored as wrong.
 
 ## Limits
@@ -176,10 +203,14 @@ uvx --from mlx-lm mlx_lm.server --model mlx-community/Qwen3.5-9B-MLX-8bit --port
 
 Set `FINRAG_LLM_MODEL=mlx-community/Qwen3.5-9B-MLX-8bit` for that server. Per-question results are in [`eval/results`](../eval/results).
 
-RAGAS scores from the stored verdicts, then the input filter (needs the language model):
+RAGAS scores and the second reading from stored replies, then the input filter (needs the language model):
 
 ```bash
 uv run --group ragas python eval/ragas_eval.py score
+```
+
+```bash
+uv run python eval/recheck_eval.py test recorded
 ```
 
 ```bash

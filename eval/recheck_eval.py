@@ -1,6 +1,7 @@
 """Measure the optional second reading of figures on recorded answers, with the app's own model.
 
-    uv run python eval/recheck_eval.py dev|test
+    uv run python eval/recheck_eval.py dev|test             # asks FINRAG_LLM_MODEL
+    uv run python eval/recheck_eval.py dev|test recorded    # stored replies, no model needed
 
 The answers are the ones RAGAS scored (eval/ragas/answers.jsonl). Real mistakes are rare, so each
 right answer is also given a wrong twin where possible: one figure is swapped for its neighbour in
@@ -10,6 +11,7 @@ questions; the prompt was written on "dev" only.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import sys
@@ -47,6 +49,19 @@ def swap_figure(answer: str, passages: list[str]) -> tuple[str, str] | None:
     return None
 
 
+class Recorded:
+    """Answers with stored replies, so the result can be reproduced without an API key."""
+
+    def __init__(self) -> None:
+        lines = (HERE / "results" / "recheck-replies.jsonl").read_text(encoding="utf-8")
+        rows = [json.loads(line) for line in lines.splitlines()]
+        self.model = rows[0]["model"]
+        self.replies = {row["key"]: row["reply"] for row in rows}
+
+    def complete(self, system: str, user: str) -> str:
+        return self.replies[hashlib.sha256((system + user).encode()).hexdigest()[:16]]
+
+
 def load_cases(split: str, index: Index) -> list[dict[str, Any]]:
     golden = {q.id: q for q in load_golden(HERE / "golden.jsonl")}
     chunks = {chunk.id: chunk for chunk in index.chunks}
@@ -66,9 +81,10 @@ def load_cases(split: str, index: Index) -> list[dict[str, Any]]:
     return cases
 
 
-def main(split: str) -> None:
+def main(split: str, recorded: bool) -> None:
     settings = Settings()
-    llm = OpenAICompatibleModel(settings)
+    llm = Recorded() if recorded else OpenAICompatibleModel(settings)
+    model = llm.model if isinstance(llm, Recorded) else settings.llm_model
     cases = load_cases(split, Index.load(settings.index_dir, manifest_for(settings)))
 
     def check(case: dict[str, Any]) -> list[tuple[str, str | None]] | None:
@@ -87,9 +103,9 @@ def main(split: str) -> None:
         seconds.append(time.perf_counter() - start)
 
     report: dict[str, Any] = {
-        "model": settings.llm_model,
+        "model": model,
         "split": split,
-        "median_seconds": round(median(seconds), 1),
+        "median_seconds": None if recorded else round(median(seconds), 1),
         "unreadable_replies": [c["id"] for c, r in zip(cases, results, strict=True) if r is None],
     }
     for kind in ("wrong", "swapped", "right"):
@@ -110,7 +126,7 @@ def main(split: str) -> None:
         {k: c[k] for k in ("id", "kind", "answer", "swap") if k in c} | {"disputed": r}
         for c, r in zip(cases, results, strict=True)
     ]
-    out = HERE / "results" / f"recheck-{split}.json"
+    out = HERE / "results" / f"recheck-{split}{'-recorded' if recorded else ''}.json"
     out.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(json.dumps({k: v for k, v in report.items() if k != "cases"}, indent=2))
     for case in report["cases"]:
@@ -119,4 +135,4 @@ def main(split: str) -> None:
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(sys.argv[1], recorded="recorded" in sys.argv[2:])

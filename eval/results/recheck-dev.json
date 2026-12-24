@@ -1,7 +1,7 @@
 {
   "model": "mlx-community/Qwen3.5-9B-MLX-8bit",
   "split": "dev",
-  "median_seconds": 6.8,
+  "median_seconds": 10.2,
   "unreadable_replies": [],
   "wrong": {
     "flagged": "0/1",
@@ -120,7 +120,7 @@
       "disputed": [
         [
           "8,544",
-          "6986"
+          "6,986"
         ]
       ]
     },
@@ -168,7 +168,7 @@
       "disputed": [
         [
           "9,108",
-          "5641"
+          "5,641"
         ]
       ]
     }

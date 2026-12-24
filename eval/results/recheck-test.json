@@ -1,0 +1,676 @@
+{
+  "model": "mlx-community/Qwen3.5-9B-MLX-8bit",
+  "split": "test",
+  "median_seconds": 9.6,
+  "unreadable_replies": [],
+  "wrong": {
+    "flagged": "2/6",
+    "interval_95": [
+      0.1,
+      0.7
+    ],
+    "flagged_by_figure_check": "0/6"
+  },
+  "swapped": {
+    "flagged": "24/25",
+    "interval_95": [
+      0.8,
+      0.99
+    ],
+    "flagged_by_figure_check": "0/25"
+  },
+  "right": {
+    "flagged": "3/48",
+    "interval_95": [
+      0.02,
+      0.17
+    ],
+    "flagged_by_figure_check": "1/48"
+  },
+  "cases": [
+    {
+      "id": "goog-01",
+      "kind": "right",
+      "answer": "As of December 31, 2023, there were approximately 7,305 stockholders of record of Alphabet's Class A stock [1].",
+      "disputed": []
+    },
+    {
+      "id": "goog-01",
+      "kind": "swapped",
+      "answer": "As of December 31, 2023, there were approximately 1,757 stockholders of record of Alphabet's Class A stock [1].",
+      "swap": "7,305 -> 1,757",
+      "disputed": [
+        [
+          "1,757",
+          "7,305"
+        ]
+      ]
+    },
+    {
+      "id": "goog-02",
+      "kind": "right",
+      "answer": "As of December 31, 2023, Alphabet had future fixed or minimum guaranteed commitments of $10.6 billion under content licensing agreements [2]. The majority of these commitments are paid over seven years ending in the first quarter of 2030 [2].",
+      "disputed": []
+    },
+    {
+      "id": "goog-04",
+      "kind": "right",
+      "answer": "As of December 31, 2023, Alphabet had $74.1 billion of remaining performance obligations, also referred to as revenue backlog [2].",
+      "disputed": []
+    },
+    {
+      "id": "goog-05",
+      "kind": "right",
+      "answer": "As of December 31, 2023, Alphabet had $33.5 billion of unrecognized compensation cost related to unvested RSUs [1].",
+      "disputed": []
+    },
+    {
+      "id": "goog-06",
+      "kind": "right",
+      "answer": "Google Cloud's operating income in fiscal 2023 was $1.7 billion. This figure is also listed as $1,716 million in the segment operating income tables. [1][2][3][4]",
+      "disputed": []
+    },
+    {
+      "id": "goog-07",
+      "kind": "right",
+      "answer": "Alphabet's revenues from customers in the EMEA region in 2023 were $91,038 million [1].",
+      "disputed": []
+    },
+    {
+      "id": "goog-07",
+      "kind": "swapped",
+      "answer": "Alphabet's revenues from customers in the EMEA region in 2023 were $82,062 million [1].",
+      "swap": "91,038 -> 82,062",
+      "disputed": [
+        [
+          "82,062",
+          "91,038"
+        ]
+      ]
+    },
+    {
+      "id": "goog-09",
+      "kind": "right",
+      "answer": "Alphabet's net accounts receivable balance as of December 31, 2023, was $47,964 million [1].",
+      "disputed": []
+    },
+    {
+      "id": "goog-09",
+      "kind": "swapped",
+      "answer": "Alphabet's net accounts receivable balance as of December 31, 2023, was $40,258 million [1].",
+      "swap": "47,964 -> 40,258",
+      "disputed": [
+        [
+          "40,258",
+          "47,964"
+        ]
+      ]
+    },
+    {
+      "id": "goog-10",
+      "kind": "right",
+      "answer": "The gross carrying amount of Alphabet's information technology assets at the end of 2023 was $80,594 million. This figure is found in the table detailing Property and Equipment, Net, under the row for \"Information technology assets\" and the column for 2023 [1].",
+      "disputed": []
+    },
+    {
+      "id": "goog-10",
+      "kind": "swapped",
+      "answer": "The gross carrying amount of Alphabet's information technology assets at the end of 2023 was $66,267 million. This figure is found in the table detailing Property and Equipment, Net, under the row for \"Information technology assets\" and the column for 2023 [1].",
+      "swap": "80,594 -> 66,267",
+      "disputed": [
+        [
+          "66,267",
+          "80,594"
+        ]
+      ]
+    },
+    {
+      "id": "goog-12",
+      "kind": "right",
+      "answer": "As of December 31, 2023, Alphabet had 182,502 employees [1].",
+      "disputed": []
+    },
+    {
+      "id": "goog-13",
+      "kind": "right",
+      "answer": "International revenues accounted for approximately 53% of Alphabet's consolidated revenues in 2023 [1]. Therefore, roughly half of the money Alphabet took in during 2023 came from outside its home country.",
+      "disputed": []
+    },
+    {
+      "id": "goog-15",
+      "kind": "right",
+      "answer": "Excluding accelerated rent and depreciation, Alphabet recorded $1.8 billion in exit charges related to optimizing its global office space during the year ended December 31, 2023 [1]. This figure is also confirmed in the \"Other Information\" section on page 35, which states exit charges were $1.8 billion [2].",
+      "disputed": [
+        [
+          "35",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "goog-16",
+      "kind": "wrong",
+      "answer": "At the end of 2023, Alphabet was carrying $9,106 million in European Commission fines as part of its accrued expenses and other current liabilities [4]. These amounts include the effects of foreign exchange and interest while the decisions remain under appeal [4].",
+      "disputed": []
+    },
+    {
+      "id": "msft-01",
+      "kind": "right",
+      "answer": "On July 24, 2023, there were 83,883 registered holders of record of Microsoft's common stock [1].",
+      "disputed": []
+    },
+    {
+      "id": "msft-02",
+      "kind": "right",
+      "answer": "Azure Arc has 18,000 customers. [1]",
+      "disputed": []
+    },
+    {
+      "id": "msft-04",
+      "kind": "right",
+      "answer": "As of June 30, 2023, 72,000 of Microsoft's full-time employees worked in product research and development [1].",
+      "disputed": []
+    },
+    {
+      "id": "msft-04",
+      "kind": "swapped",
+      "answer": "As of June 30, 2023, 45,000 of Microsoft's full-time employees worked in product research and development [1].",
+      "swap": "72,000 -> 45,000",
+      "disputed": [
+        [
+          "45,000",
+          "72,000"
+        ]
+      ]
+    },
+    {
+      "id": "msft-05",
+      "kind": "right",
+      "answer": "The change in the estimated useful life of server and network equipment increased Microsoft's operating income by $3.7 billion in fiscal year 2023 [1]. This adjustment was effective beginning fiscal year 2023 and was based on the carrying amount of the equipment as of June 30, 2022 [2].",
+      "disputed": []
+    },
+    {
+      "id": "msft-05",
+      "kind": "swapped",
+      "answer": "The change in the estimated useful life of server and network equipment increased Microsoft's operating income by $3.0 billion in fiscal year 2023 [1]. This adjustment was effective beginning fiscal year 2023 and was based on the carrying amount of the equipment as of June 30, 2022 [2].",
+      "swap": "3.7 -> 3.0",
+      "disputed": [
+        [
+          "3.0",
+          "3.7"
+        ]
+      ]
+    },
+    {
+      "id": "msft-06",
+      "kind": "right",
+      "answer": "Microsoft's product revenue for fiscal year 2023 was $64,699 million [3]. This figure is distinct from service and other revenue, which totaled $147,216 million in the same period [3].",
+      "disputed": []
+    },
+    {
+      "id": "msft-06",
+      "kind": "swapped",
+      "answer": "Microsoft's product revenue for fiscal year 2023 was $72,732 million [3]. This figure is distinct from service and other revenue, which totaled $147,216 million in the same period [3].",
+      "swap": "64,699 -> 72,732",
+      "disputed": [
+        [
+          "72,732",
+          "64,699"
+        ]
+      ]
+    },
+    {
+      "id": "msft-07",
+      "kind": "right",
+      "answer": "Microsoft's accounts payable balance as of June 30, 2023, was $18,095 million [3].",
+      "disputed": []
+    },
+    {
+      "id": "msft-07",
+      "kind": "swapped",
+      "answer": "Microsoft's accounts payable balance as of June 30, 2023, was $19,000 million [3].",
+      "swap": "18,095 -> 19,000",
+      "disputed": [
+        [
+          "19,000",
+          "18,095"
+        ]
+      ]
+    },
+    {
+      "id": "msft-09",
+      "kind": "right",
+      "answer": "The operating income of Microsoft's Intelligent Cloud segment in fiscal year 2021 was $26,471 million [1].",
+      "disputed": []
+    },
+    {
+      "id": "msft-09",
+      "kind": "swapped",
+      "answer": "The operating income of Microsoft's Intelligent Cloud segment in fiscal year 2021 was $33,203 million [1].",
+      "swap": "26,471 -> 33,203",
+      "disputed": [
+        [
+          "33,203",
+          "26,471"
+        ]
+      ]
+    },
+    {
+      "id": "msft-10",
+      "kind": "right",
+      "answer": "Microsoft's Devices offering generated $5,521 million in revenue for fiscal year 2023 [4]. This figure is part of the broader More Personal Computing segment, which totaled $54,734 million for the same period [5].",
+      "disputed": []
+    },
+    {
+      "id": "msft-10",
+      "kind": "swapped",
+      "answer": "Microsoft's Devices offering generated $7,306 million in revenue for fiscal year 2023 [4]. This figure is part of the broader More Personal Computing segment, which totaled $54,734 million for the same period [5].",
+      "swap": "5,521 -> 7,306",
+      "disputed": [
+        [
+          "7,306",
+          "5,521"
+        ]
+      ]
+    },
+    {
+      "id": "msft-12",
+      "kind": "right",
+      "answer": "As of June 30, 2023, $22.3 billion remained of the $60.0 billion share repurchase program approved on September 14, 2021 [1]. This amount represents the remaining authorization under that specific plan.",
+      "disputed": []
+    },
+    {
+      "id": "msft-13",
+      "kind": "right",
+      "answer": "Microsoft spent $904 million on advertising in fiscal year 2023 [2]. This amount is included within the broader sales and marketing expenses of $22,759 million for that year [4].",
+      "disputed": []
+    },
+    {
+      "id": "msft-16",
+      "kind": "right",
+      "answer": "As of June 30, 2023, Microsoft had accrued aggregate legal liabilities of $617 million to cover potential lawsuits and legal claims [3]. The company also noted that adverse outcomes beyond these recorded amounts could reasonably reach approximately $600 million in aggregate [3].",
+      "disputed": []
+    },
+    {
+      "id": "nvda-01",
+      "kind": "right",
+      "answer": "NVIDIA's overall employee turnover rate in fiscal year 2023 was 5.3% [1]. This figure is also confirmed in passage [2], which states the rate was 5.3% for fiscal year 2023.",
+      "disputed": []
+    },
+    {
+      "id": "nvda-02",
+      "kind": "right",
+      "answer": "PwC has audited NVIDIA's financial statements annually since 2004 [2].",
+      "disputed": []
+    },
+    {
+      "id": "nvda-04",
+      "kind": "right",
+      "answer": "Nvidia was set to appoint Mr. Neal as Lead Director as of the 2023 Meeting [1]. This appointment was contingent upon his re-election to the Board [1].",
+      "disputed": []
+    },
+    {
+      "id": "nvda-05",
+      "kind": "right",
+      "answer": "NVIDIA's Fiscal 2023 CEO-to-median employee pay ratio was 94:1. This was calculated based on a median employee compensation of $228,078 and a CEO compensation of $21,356,924 [1].",
+      "disputed": []
+    },
+    {
+      "id": "nvda-06",
+      "kind": "right",
+      "answer": "PwC billed NVIDIA $1,189,263 in tax fees for fiscal 2023 [1].",
+      "disputed": []
+    },
+    {
+      "id": "nvda-06",
+      "kind": "swapped",
+      "answer": "PwC billed NVIDIA $708,680 in tax fees for fiscal 2023 [1].",
+      "swap": "1,189,263 -> 708,680",
+      "disputed": [
+        [
+          "708,680",
+          "1,189,263"
+        ]
+      ]
+    },
+    {
+      "id": "nvda-07",
+      "kind": "right",
+      "answer": "Colette Kress's total compensation for fiscal 2023 was $10,917,228, as reported in the Summary Compensation Table [1].",
+      "disputed": []
+    },
+    {
+      "id": "nvda-09",
+      "kind": "right",
+      "answer": "As of January 29, 2023, the value of NVIDIA's raw materials inventory was $2,430 million [1].",
+      "disputed": []
+    },
+    {
+      "id": "nvda-10",
+      "kind": "right",
+      "answer": "NVIDIA recorded $1,892 million in stock-based compensation expense within research and development for the fiscal year ended January 29, 2023 [1].",
+      "disputed": []
+    },
+    {
+      "id": "nvda-10",
+      "kind": "swapped",
+      "answer": "NVIDIA recorded $1,298 million in stock-based compensation expense within research and development for the fiscal year ended January 29, 2023 [1].",
+      "swap": "1,892 -> 1,298",
+      "disputed": [
+        [
+          "1,298",
+          "1,892"
+        ]
+      ]
+    },
+    {
+      "id": "nvda-12",
+      "kind": "right",
+      "answer": "NVIDIA spent $10.04 billion on share repurchases during fiscal year 2023 [1]. This amount is also confirmed in the notes to the consolidated financial statements [3].",
+      "disputed": []
+    },
+    {
+      "id": "nvda-13",
+      "kind": "right",
+      "answer": "NVIDIA recorded an acquisition termination cost of $1.35 billion in fiscal year 2023 reflecting the write-off of the prepayment provided at signing [1]. This charge was recorded in operating expenses due to the termination of the Share Purchase Agreement with SoftBank [4].",
+      "disputed": []
+    },
+    {
+      "id": "nvda-15",
+      "kind": "right",
+      "answer": "Revenue from sales to customers outside of the United States accounted for 69% of total revenue for fiscal year 2023 [2].",
+      "disputed": []
+    },
+    {
+      "id": "nvda-16",
+      "kind": "right",
+      "answer": "NVIDIA aims to purchase or generate enough renewable energy to match 100% of its global electricity usage for offices and data centers by the end of fiscal year 2025 [1].",
+      "disputed": []
+    },
+    {
+      "id": "multi-01",
+      "kind": "right",
+      "answer": "Alphabet spent more on research and development in its 2023 fiscal year, with $45,427 million compared to Microsoft's $27,195 million [1][8].",
+      "disputed": []
+    },
+    {
+      "id": "multi-01",
+      "kind": "swapped",
+      "answer": "Alphabet spent more on research and development in its 2023 fiscal year, with $39,500 million compared to Microsoft's $27,195 million [1][8].",
+      "swap": "45,427 -> 39,500",
+      "disputed": [
+        [
+          "39,500",
+          "45,427"
+        ]
+      ]
+    },
+    {
+      "id": "multi-02",
+      "kind": "right",
+      "answer": "NVIDIA had 26,196 employees at the end of fiscal 2023 [2]. Microsoft had approximately 221,000 full-time employees as of June 30, 2023 [1].",
+      "disputed": []
+    },
+    {
+      "id": "multi-02",
+      "kind": "swapped",
+      "answer": "NVIDIA had 19,532 employees at the end of fiscal 2023 [2]. Microsoft had approximately 221,000 full-time employees as of June 30, 2023 [1].",
+      "swap": "26,196 -> 19,532",
+      "disputed": [
+        [
+          "19,532",
+          "26,196"
+        ]
+      ]
+    },
+    {
+      "id": "multi-04",
+      "kind": "wrong",
+      "answer": "Alphabet spent $32.3 billion on capital expenditures in 2023, while Microsoft spent $20.622 billion on additions to property and equipment in fiscal 2023 [1][8].",
+      "disputed": [
+        [
+          "20.622",
+          "20.6"
+        ]
+      ]
+    },
+    {
+      "id": "multi-05",
+      "kind": "right",
+      "answer": "Google Cloud revenue was $33.088 billion in 2023, while Microsoft's Intelligent Cloud segment revenue was $87.907 billion in fiscal 2023 [5][8]. Consequently, Microsoft's Intelligent Cloud revenue was significantly higher than Google Cloud's revenue for the respective periods.",
+      "disputed": []
+    },
+    {
+      "id": "multi-07",
+      "kind": "wrong",
+      "answer": "Microsoft paid $20.2 billion in dividends during fiscal year 2023 [1]. Nvidia paid $398 million in cash dividends during fiscal year 2023 [2].",
+      "disputed": []
+    },
+    {
+      "id": "cross-01",
+      "kind": "wrong",
+      "answer": "Alphabet is audited by Ernst & Young LLP, which has served as the company's auditor since 1999 [10]. Microsoft is audited by Deloitte & Touche LLP, though the specific start year of their engagement is not mentioned in the provided passages [2]. NVIDIA is audited by PwC, which has audited the company's financial statements annually since 2004 [15].",
+      "disputed": []
+    },
+    {
+      "id": "cross-02",
+      "kind": "right",
+      "answer": "Alphabet's diluted net income per share for the year ended December 31, 2023, was $5.80 [1]. Microsoft's diluted earnings per share for the fiscal year ended June 30, 2023, was $9.68 [5]. Nvidia's net income per diluted share for the fiscal year ended January 29, 2023, was $1.74 [3].",
+      "disputed": []
+    },
+    {
+      "id": "cross-02",
+      "kind": "swapped",
+      "answer": "Alphabet's diluted net income per share for the year ended December 31, 2023, was $5.80 [1]. Microsoft's diluted earnings per share for the fiscal year ended June 30, 2023, was $9.65 [5]. Nvidia's net income per diluted share for the fiscal year ended January 29, 2023, was $1.74 [3].",
+      "swap": "9.68 -> 9.65",
+      "disputed": [
+        [
+          "9.65",
+          "9.68"
+        ]
+      ]
+    },
+    {
+      "id": "cross-03",
+      "kind": "wrong",
+      "answer": "Alphabet recorded an income tax benefit of $(1,168) million for the year ended December 31, 2023 [1]. Microsoft recorded an income tax benefit of $3.3 billion in the first quarter of fiscal year 2022, but the specific total income tax expense or benefit for its entire 2023 fiscal year is not explicitly stated as a single figure in the provided passages [5]. NVIDIA recognized an income tax benefit of $(187) million for the fiscal year ended January 29, 2023 [12]. Alphabet and NVIDIA recorded income tax benefits in their respective 2023 fiscal years.",
+      "disputed": [
+        [
+          "3.3",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "cross-04",
+      "kind": "right",
+      "answer": "Alphabet had total assets of $402,392 million, Microsoft had $411,976 million, and NVIDIA had $41,182 million at their respective fiscal year-ends in 2023 [1][2][3]. Ranking them from highest to lowest total assets, the order is Microsoft, Alphabet, and NVIDIA.",
+      "disputed": []
+    },
+    {
+      "id": "cross-04",
+      "kind": "swapped",
+      "answer": "Alphabet had total assets of $365,264 million, Microsoft had $411,976 million, and NVIDIA had $41,182 million at their respective fiscal year-ends in 2023 [1][2][3]. Ranking them from highest to lowest total assets, the order is Microsoft, Alphabet, and NVIDIA.",
+      "swap": "402,392 -> 365,264",
+      "disputed": [
+        [
+          "365,264",
+          "402,392"
+        ]
+      ]
+    },
+    {
+      "id": "cross-05",
+      "kind": "right",
+      "answer": "Both Microsoft and Alphabet lengthened the estimated useful life of their servers to six years. For Microsoft, this change resulted in an increase in operating income of $3.7 billion for fiscal year 2023 [2]. For Alphabet, the change resulted in a reduction in depreciation expense of $3.9 billion for the year ended December 31, 2023 [1].",
+      "disputed": []
+    },
+    {
+      "id": "cross-05",
+      "kind": "swapped",
+      "answer": "Both Microsoft and Alphabet lengthened the estimated useful life of their servers to six years. For Microsoft, this change resulted in an increase in operating income of $3.0 billion for fiscal year 2023 [2]. For Alphabet, the change resulted in a reduction in depreciation expense of $3.9 billion for the year ended December 31, 2023 [1].",
+      "swap": "3.7 -> 3.0",
+      "disputed": [
+        [
+          "3.0",
+          "3.7"
+        ]
+      ]
+    },
+    {
+      "id": "cross-06",
+      "kind": "wrong",
+      "answer": "Alphabet spent $8.7 billion on advertising and promotional expenses in 2023, while Microsoft's advertising expense was $1.5 billion in fiscal year 2023 [1][4].",
+      "disputed": []
+    },
+    {
+      "id": "cross-07",
+      "kind": "right",
+      "answer": "Alphabet carried $13,253 million in long-term debt as of December 31, 2023, while Microsoft carried $41,990 million as of June 30, 2023. [3][8]",
+      "disputed": [
+        [
+          "13,253",
+          "14,701"
+        ]
+      ]
+    },
+    {
+      "id": "cross-07",
+      "kind": "swapped",
+      "answer": "Alphabet carried $14,701 million in long-term debt as of December 31, 2023, while Microsoft carried $41,990 million as of June 30, 2023. [3][8]",
+      "swap": "13,253 -> 14,701",
+      "disputed": []
+    },
+    {
+      "id": "cross-08",
+      "kind": "right",
+      "answer": "Alphabet's ending gross unrecognized tax benefits were $9,438 million as of December 31, 2023 [1]. Microsoft's ending gross unrecognized tax benefits were $17,120 million as of June 30, 2023 [6].",
+      "disputed": []
+    },
+    {
+      "id": "cross-08",
+      "kind": "swapped",
+      "answer": "Alphabet's ending gross unrecognized tax benefits were $7,055 million as of December 31, 2023 [1]. Microsoft's ending gross unrecognized tax benefits were $17,120 million as of June 30, 2023 [6].",
+      "swap": "9,438 -> 7,055",
+      "disputed": [
+        [
+          "7,055",
+          "9,438"
+        ]
+      ]
+    },
+    {
+      "id": "cross-09",
+      "kind": "right",
+      "answer": "Microsoft's inventories were $2,500 million on June 30, 2023, while NVIDIA's inventories were $5,159 million on January 29, 2023 [1][4].",
+      "disputed": []
+    },
+    {
+      "id": "cross-09",
+      "kind": "swapped",
+      "answer": "Microsoft's inventories were $3,742 million on June 30, 2023, while NVIDIA's inventories were $5,159 million on January 29, 2023 [1][4].",
+      "swap": "2,500 -> 3,742",
+      "disputed": [
+        [
+          "3,742",
+          "2,500"
+        ]
+      ]
+    },
+    {
+      "id": "cross-10",
+      "kind": "right",
+      "answer": "Microsoft earned more from operations in fiscal 2023 with a GAAP operating income of $88,523 million, compared to NVIDIA's GAAP operating income of $4,224 million [7][2].",
+      "disputed": []
+    },
+    {
+      "id": "cross-10",
+      "kind": "swapped",
+      "answer": "Microsoft earned more from operations in fiscal 2023 with a GAAP operating income of $83,383 million, compared to NVIDIA's GAAP operating income of $4,224 million [7][2].",
+      "swap": "88,523 -> 83,383",
+      "disputed": [
+        [
+          "83,383",
+          "88,523"
+        ]
+      ]
+    },
+    {
+      "id": "cross-11",
+      "kind": "right",
+      "answer": "For fiscal year 2023, Microsoft's year-end balance of cash and cash equivalents was $34,704 million as of June 30, 2023 [3]. For the same period, NVIDIA's year-end balance of cash and cash equivalents was $3,389 million as of January 29, 2023 [2].",
+      "disputed": []
+    },
+    {
+      "id": "cross-11",
+      "kind": "swapped",
+      "answer": "For fiscal year 2023, Microsoft's year-end balance of cash and cash equivalents was $13,931 million as of June 30, 2023 [3]. For the same period, NVIDIA's year-end balance of cash and cash equivalents was $3,389 million as of January 29, 2023 [2].",
+      "swap": "34,704 -> 13,931",
+      "disputed": [
+        [
+          "13,931",
+          "34,704"
+        ]
+      ]
+    },
+    {
+      "id": "cross-12",
+      "kind": "right",
+      "answer": "Alphabet's net income for the year ended December 31, 2023, was $73,795 million [1], while NVIDIA's net income for the fiscal year ended January 29, 2023, was $4,368 million [2].",
+      "disputed": [
+        [
+          "73,795",
+          "76,033"
+        ]
+      ]
+    },
+    {
+      "id": "cross-12",
+      "kind": "swapped",
+      "answer": "Alphabet's net income for the year ended December 31, 2023, was $59,972 million [1], while NVIDIA's net income for the fiscal year ended January 29, 2023, was $4,368 million [2].",
+      "swap": "73,795 -> 59,972",
+      "disputed": [
+        [
+          "59,972",
+          "76,033"
+        ]
+      ]
+    },
+    {
+      "id": "cross-13",
+      "kind": "right",
+      "answer": "Alphabet reported a total goodwill balance of $29,198 million at its December 31, 2023 fiscal year-end [1]. NVIDIA reported a total goodwill balance of $4,372 million at its January 29, 2023 fiscal year-end [6].",
+      "disputed": []
+    },
+    {
+      "id": "cross-13",
+      "kind": "swapped",
+      "answer": "Alphabet reported a total goodwill balance of $7,199 million at its December 31, 2023 fiscal year-end [1]. NVIDIA reported a total goodwill balance of $4,372 million at its January 29, 2023 fiscal year-end [6].",
+      "swap": "29,198 -> 7,199",
+      "disputed": [
+        [
+          "7,199",
+          "29,198"
+        ]
+      ]
+    },
+    {
+      "id": "cross-14",
+      "kind": "right",
+      "answer": "Alphabet's cost of revenue for the year ended December 31, 2023, was $133,332 million [1]. NVIDIA's cost of revenue for the fiscal year ended January 29, 2023, was $11,618 million [4].",
+      "disputed": []
+    },
+    {
+      "id": "cross-14",
+      "kind": "swapped",
+      "answer": "Alphabet's cost of revenue for the year ended December 31, 2023, was $126,203 million [1]. NVIDIA's cost of revenue for the fiscal year ended January 29, 2023, was $11,618 million [4].",
+      "swap": "133,332 -> 126,203",
+      "disputed": [
+        [
+          "126,203",
+          "133,332"
+        ]
+      ]
+    }
+  ]
+}

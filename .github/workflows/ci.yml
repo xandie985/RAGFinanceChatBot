@@ -52,7 +52,8 @@ jobs:
       - run: uv run finrag ingest
       - run: uv run pytest -m slow
       - run: uv run --locked --group ragas python eval/ragas_eval.py score
-      - run: git diff --exit-code eval/ragas
+      - run: uv run --locked python eval/recheck_eval.py test recorded
+      - run: git diff --exit-code eval/ragas eval/results
 
   docker:
     runs-on: ubuntu-latest

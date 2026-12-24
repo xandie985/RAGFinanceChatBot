@@ -34,9 +34,27 @@ class Settings(BaseSettings):
     llm_max_tokens: int | None = 700
 
     guardrails: bool = Field(default=False, description="Screen questions first (guard.py)")
+    # A second model that reads the figures again (recheck.py). Empty: no check. The address and
+    # key default to the ones above. It should be stronger than, and different from, llm_model.
+    recheck_model: str = ""
+    recheck_base_url: str = ""
+    recheck_api_key: SecretStr = SecretStr("")
 
     @model_validator(mode="after")
     def _overlap_smaller_than_chunk(self) -> Settings:
         if self.chunk_overlap >= self.chunk_size:
             raise ValueError("chunk_overlap must be smaller than chunk_size")
         return self
+
+    @property
+    def for_recheck(self) -> Settings:
+        """The same settings, with the checking model in place of the answering one."""
+        return self.model_copy(
+            update={
+                "llm_model": self.recheck_model,
+                "llm_base_url": self.recheck_base_url or self.llm_base_url,
+                "llm_api_key": self.recheck_api_key
+                if self.recheck_api_key.get_secret_value()
+                else self.llm_api_key,
+            }
+        )

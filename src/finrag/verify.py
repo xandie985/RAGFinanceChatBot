@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 from collections.abc import Sequence
 
-_CITATION = re.compile(r"\[(\d+(?:\s*[,\u2013-]\s*\d+)*)\]")  # [1], [1, 3], [1-3]
+CITATION = re.compile(r"\[(\d+(?:\s*[,\u2013-]\s*\d+)*)\]")  # [1], [1, 3], [1-3]
 _NUMBER = re.compile(r"(?<![\w.])\d+(?:,\d{3})*(?:\.\d+)?")
 # Reports print "in millions"; answers say "billion". Try every scale between them.
 _SCALES = (1.0, 1e3, 1e6, 1e9, 1e-3, 1e-6, 1e-9)
@@ -20,7 +20,7 @@ def check_citations(text: str, passages: int) -> tuple[str, list[int]]:
         cited.update(valid)
         return "".join(f"[{n}]" for n in valid)
 
-    cleaned = _CITATION.sub(keep_valid, text)
+    cleaned = CITATION.sub(keep_valid, text)
     return cleaned.strip(), sorted(cited)
 
 
@@ -36,7 +36,7 @@ def unsupported_numbers(answer: str, question: str, passages: Sequence[str]) -> 
     source_text = " ".join([question, *passages])
     known = {_value(n) for n in _NUMBER.findall(source_text)}
     unsupported = []
-    for figure in _NUMBER.findall(_CITATION.sub(" ", answer)):
+    for figure in _NUMBER.findall(CITATION.sub(" ", answer)):
         value = _value(figure)
         half_step = 0.5 * 10 ** -len(figure.partition(".")[2]) + 1e-9
         if not any(abs(k * scale - value) <= half_step for k in known for scale in _SCALES):

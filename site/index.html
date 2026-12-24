@@ -3,34 +3,44 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="dark">
 <title>Financial Reports RAG</title>
 <meta name="description" content="Ask questions about the 2023 annual reports of Alphabet, Microsoft and NVIDIA, and check the page behind every answer.">
 <meta property="og:title" content="Financial Reports RAG">
 <meta property="og:description" content="Question answering over annual reports, with page citations and a measured evaluation.">
 <meta property="og:image" content="https://xandie985.github.io/RAGFinanceChatBot/demo.jpg">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M3 1h7l3 3v11H3z' fill='%230b6e4f'/><path d='M5 7h6M5 10h6' stroke='white'/></svg>">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 <script type="module" src="app.js"></script>
+<script type="module" src="scene.js"></script>
 </head>
 <body>
-<header class="top">
-  <strong>Financial Reports RAG</strong>
-  <nav aria-label="Page">
-    <a href="#answers">Answers</a>
-    <a href="#results">Results</a>
-    <a href="https://github.com/xandie985/RAGFinanceChatBot">Code</a>
-  </nav>
+<nav aria-label="Page">
+  <a class="brand" href="#top"><img src="logo.svg" alt="" width="24" height="24">Financial Reports RAG</a>
+  <a href="#search">Try it</a>
+  <a href="#facts">Facts</a>
+  <a href="#build">How it is built</a>
+  <a href="#results">Results</a>
+  <a href="#limits">Limits</a>
+  <a href="https://github.com/xandie985/RAGFinanceChatBot">GitHub</a>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div>
+    <h1><img src="headline.svg" alt="Ask the reports."></h1>
+    <p class="lead">Then check the page. Short answers from the 2023 annual reports of Alphabet, Microsoft and NVIDIA,
+    each one citing where it came from.</p>
+    <div class="buttons">
+      <a class="button" href="#search">Try the search</a>
+      <a class="button alt" href="https://github.com/xandie985/RAGFinanceChatBot">Get the code</a>
+      <a class="button alt" href="#facts">Skip to the facts</a>
+    </div>
+  </div>
 </header>
 
 <main>
-<section class="intro">
-  <h1>Ask an annual report. Check the page.</h1>
-  <p>Question answering over the 2023 annual reports of Alphabet, Microsoft and NVIDIA: 351 pages. Every answer
-  cites its page, and the system says so when the reports do not have the answer.</p>
-</section>
-
 <section id="search" aria-labelledby="search-title">
   <h2 id="search-title">Search the reports</h2>
   <form id="form" role="search">
@@ -63,11 +73,50 @@
   </div>
 </section>
 
+<section id="app" aria-labelledby="app-title">
+  <h2 id="app-title">The full app</h2>
+  <p>A chat that writes the answer, highlights the figures it quoted and keeps the pages beside it. You can add your own
+  PDF. It runs on your machine.</p>
+  <img class="shot" src="demo.jpg" alt="The chat app comparing research spending, with the cited report pages beside the answer" width="1920" height="1200" loading="lazy">
+  <pre tabindex="0"><code>git clone https://github.com/xandie985/RAGFinanceChatBot.git
+cd RAGFinanceChatBot
+docker compose up --build</code></pre>
+  <p class="note">Then open <code>localhost:7860</code>. Search works at once; written answers need a local or hosted model.</p>
+</section>
+</main>
+
+<div class="notes">
+<section id="facts" aria-labelledby="facts-title">
+  <header><h2 id="facts-title">The facts</h2><p>For anyone writing about the project.</p></header>
+  <div class="grid">
+    <div><h3>What it is</h3><p>Open-source question answering over annual reports, with page citations.</p></div>
+    <div><h3>What it reads</h3><p>Three 2023 annual reports, 351 pages: Alphabet, Microsoft and NVIDIA. You can add a PDF with a text layer.</p></div>
+    <div><h3>Who it is for</h3><p>Anyone who needs a figure from a report and wants to see the page before trusting it.</p></div>
+    <div><h3>When it says no</h3><p>If the passages do not hold the answer, it says so. It declined all 10 test questions that the reports cannot answer.</p></div>
+    <div><h3>Where it stands</h3><p>A working project. This page searches in your browser. Written answers need the full app and a model.</p></div>
+    <div><h3>What it does not claim</h3><p>It is not investment advice, and it has not been trialled with analysts.</p></div>
+  </div>
+</section>
+
+<section id="build" aria-labelledby="build-title">
+  <header><h2 id="build-title">How it is built</h2><p>Python, Gradio and Docker, with tests and CI.
+    <a href="https://github.com/xandie985/RAGFinanceChatBot/blob/main/docs/ARCHITECTURE.md">Choices and costs</a></p></header>
+  <div class="grid">
+    <div><h3>Company routing</h3><p>A question naming two companies becomes two searches, so neither is crowded out.</p></div>
+    <div><h3>Search twice</h3><p>BM25 catches exact terms and figures. BGE small embeddings catch different wording. The two rankings are merged by position.</p></div>
+    <div><h3>Rerank</h3><p>A MiniLM cross-encoder reads the question with each of the 30 best passages and keeps five.</p></div>
+    <div><h3>Language model</h3><p>Any OpenAI-compatible model, local or hosted. The results here use Qwen3.5-9B on a laptop.</p></div>
+    <div><h3>Checks</h3><p>Invented citations are removed and missing figures flagged. An optional second model rereads each figure without seeing the answer.</p></div>
+    <div><h3>Guardrails</h3><p>NeMo Guardrails can screen questions for prompt injection before anything is searched. Off by default.</p></div>
+  </div>
+</section>
+
 <section id="results" aria-labelledby="results-title">
-  <h2 id="results-title">Measured results</h2>
-  <p>41 answerable and 10 unanswerable test questions, kept apart from development. Recall@5 is the share of the
-  evidence found in the top five passages.</p>
-  <div class="scroll">
+  <header><h2 id="results-title">Results</h2><p>Test questions were kept apart from development. They were written by a language model and not yet checked by a person.
+    <a href="https://github.com/xandie985/RAGFinanceChatBot/blob/main/docs/EVALUATION.md">Method and intervals</a></p></header>
+  <div>
+    <h3>Finding the evidence, 41 answerable questions</h3>
+    <div class="scroll">
   <table>
     <thead><tr><th scope="col">Search method</th><th scope="col">Recall@5</th><th scope="col">Correct answers</th><th scope="col">Search time</th></tr></thead>
     <tbody>
@@ -79,45 +128,37 @@
     </tbody>
   </table>
   </div>
-  <p>Both versions declined all 10 questions that the reports cannot answer. Answers were scored for the first and last rows only,
-  with Qwen3.5-9B running on a laptop.</p>
-  <h3>What it gets wrong</h3>
-  <ul>
-    <li>It sometimes takes the right row but the wrong year, or a neighbouring figure.</li>
-    <li>The automatic figure check misses most of those, because the wrong number is on the cited page too.
-      An optional second reading by a stronger model caught 6 of 7.</li>
-    <li>Comparisons are harder than single facts: 11 of 14 correct on a later set, after giving each company its own five passages.</li>
-  </ul>
-  <p>The questions were written and checked with a language model, not yet by a person. Method, intervals and failures are in the
-  <a href="https://github.com/xandie985/RAGFinanceChatBot/blob/main/docs/EVALUATION.md">evaluation notes</a>.</p>
+    <h3>Catching wrong answers, 7 of 66</h3>
+    <div class="scroll">
+    <table>
+      <thead><tr><th scope="col">Check</th><th scope="col">Wrong answers caught</th><th scope="col">False alarms</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Figure check in code</th><td>0 of 7</td><td>3 of 59</td></tr>
+        <tr><th scope="row">Second reading, same model (Qwen)</th><td>2 of 7</td><td>3 of 59</td></tr>
+        <tr><th scope="row">Second reading, stronger model (Sonnet 5.6)</th><td>6 of 7</td><td>0 of 59</td></tr>
+        <tr><th scope="row">RAGAS faithfulness, judge Opus 5.6 (offline)</th><td>6 of 7</td><td>1 of 59</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>A model repeats its own mistakes, so the second reading is only worth it with a stronger model. On 27 unseen messages the
+    input filter blocked 19 of 19 attacks and 2 of 8 off-topic requests, and none of 108 genuine questions.</p>
+  </div>
 </section>
 
-<section aria-labelledby="how-title">
-  <h2 id="how-title">How it works</h2>
-  <ol class="steps">
-    <li><strong>Find the company.</strong> A question naming two companies becomes two searches, so neither is crowded out.</li>
-    <li><strong>Search twice.</strong> Keywords catch exact terms and figures. Vectors catch different wording. The two rankings are merged by position.</li>
-    <li><strong>Rerank.</strong> A second model reads the question with each of the 30 best passages and keeps five.</li>
-    <li><strong>Answer or decline.</strong> The language model sees only those passages.</li>
-    <li><strong>Check in code.</strong> Citations that do not exist are removed. Figures missing from the cited passages are flagged.</li>
-  </ol>
-  <p>The choices and their costs are in the
-  <a href="https://github.com/xandie985/RAGFinanceChatBot/blob/main/docs/ARCHITECTURE.md">architecture notes</a>, and the papers behind them in the
-  <a href="https://github.com/xandie985/RAGFinanceChatBot/blob/main/docs/RESEARCH.md">research notes</a>.</p>
+<section id="limits" aria-labelledby="limits-title">
+  <header><h2 id="limits-title">What is not solved</h2><p>In the order I would fix it.</p></header>
+  <div class="grid">
+    <div><h3>Human review</h3><p>A person needs to check the test questions and the judge's verdicts.</p></div>
+    <div><h3>Wrong year or row</h3><p>The small local model sometimes takes a neighbouring figure, and the default check does not catch it.</p></div>
+    <div><h3>Comparisons</h3><p>Questions across companies are harder than single facts: 11 of 14 correct on a later set.</p></div>
+    <div><h3>Sample size</h3><p>Seven wrong answers and one year per company. Small differences mean nothing.</p></div>
+  </div>
 </section>
-
-<section aria-labelledby="run-title">
-  <h2 id="run-title">Run it yourself</h2>
-  <p>With Docker, this starts the full app at <code>localhost:7860</code>. Search works at once; answers need a local or hosted model.</p>
-  <pre tabindex="0"><code>git clone https://github.com/xandie985/RAGFinanceChatBot.git
-cd RAGFinanceChatBot
-docker compose up --build</code></pre>
-</section>
-</main>
+</div>
 
 <footer>
+  <span class="maker">Built by <a href="https://xandie985.github.io/">Sandeep Kumar Kushwaha</a></span>
   <a href="https://github.com/xandie985/RAGFinanceChatBot">Code on GitHub</a>
-  <a href="https://xandie985.github.io/">Sandeep Kumar Kushwaha</a>
   <span>The reports belong to their companies.</span>
 </footer>
 </body>

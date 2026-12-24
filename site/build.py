@@ -18,7 +18,7 @@ from finrag.retrieve import RetrievalConfig, Retriever
 
 HERE = Path(__file__).parent
 OUTPUT = HERE.parent / "_site"
-PAGES = ["index.html", "style.css", "app.js", "search.js", "answers.json"]
+PAGES = ["index.html", "style.css", "app.js", "scene.js", "search.js", "answers.json"]
 
 
 class NoEmbedder:
@@ -41,6 +41,8 @@ def main() -> None:
     for name in PAGES:
         shutil.copy(HERE / name, OUTPUT / name)
     shutil.copy(HERE.parent / "docs" / "demo.jpg", OUTPUT / "demo.jpg")
+    for name in ("headline.svg", "logo.svg"):
+        shutil.copy(HERE.parent / "src" / "finrag" / "assets" / name, OUTPUT / name)
 
     chunks = [[sources.index(chunk.source), chunk.page, chunk.text] for chunk in index.chunks]
     corpus = {"titles": list(index.titles.values()), "chunks": chunks}

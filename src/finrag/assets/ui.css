@@ -1,0 +1,72 @@
+:root {
+  --fr-bg: #fff; --fr-surface: #f0f4f9; --fr-hover: #e3e9f2; --fr-ink: #1f1f1f; --fr-soft: #575b61;
+  --fr-blue: #1a5fd0; --fr-mark: #ffe39a;
+}
+.dark {
+  --fr-bg: #131314; --fr-surface: #1e1f20; --fr-hover: #2c2d30; --fr-ink: #e6e6e8; --fr-soft: #a8abb3;
+  --fr-blue: #8ab4f8; --fr-mark: #6b5410;
+}
+:root, .dark {
+  --body-background-fill: var(--fr-bg); --background-fill-primary: var(--fr-bg);
+  --background-fill-secondary: var(--fr-surface); --block-background-fill: transparent;
+  --block-border-width: 0px; --block-shadow: none; --body-text-color: var(--fr-ink);
+  --body-text-color-subdued: var(--fr-soft); --color-accent: var(--fr-blue);
+  --border-color-primary: var(--fr-hover); --input-background-fill: var(--fr-surface);
+  --input-border-width: 0px; --input-shadow: none; --input-shadow-focus: none;
+  --button-secondary-background-fill: var(--fr-surface);
+  --button-secondary-background-fill-hover: var(--fr-hover);
+  --button-secondary-text-color: var(--fr-ink); --button-secondary-border-color: transparent;
+  --button-primary-background-fill: var(--fr-blue); --button-primary-text-color: var(--fr-bg);
+}
+body, .gradio-container { background: var(--fr-bg) !important; }
+.gradio-container { max-width: 1320px !important; margin: 0 auto !important; }
+#bar { align-items: center; }
+.brand { display: flex; align-items: center; gap: 12px; font-size: 1.1rem; }
+.brand svg { color: var(--fr-blue); }
+#new-chat, #composer, .card, .passage, #upload, #chat .message.user { clip-path: polygon(0 12px, 4px 12px, 4px 4px, 12px 4px, 12px 0, calc(100% - 12px) 0, calc(100% - 12px) 4px, calc(100% - 4px) 4px, calc(100% - 4px) 12px, 100% 12px, 100% calc(100% - 12px), calc(100% - 4px) calc(100% - 12px), calc(100% - 4px) calc(100% - 4px), calc(100% - 12px) calc(100% - 4px), calc(100% - 12px) 100%, 12px 100%, 12px calc(100% - 4px), 4px calc(100% - 4px), 4px calc(100% - 12px), 0 calc(100% - 12px)); }
+#new-chat, .card { border-radius: 0; }
+#workspace { gap: 28px; }
+#conversation, #panel { gap: 14px; }
+#conversation { max-width: 860px; margin: 0 auto; }
+#welcome { padding: clamp(28px, 9vh, 96px) 0 8px; }
+.headline { display: block; width: min(100%, 640px); height: auto; }
+.welcome p { margin-top: 18px; font-size: 1.05rem; color: var(--fr-soft); }
+
+#chat, #chat .bubble-wrap { border: 0; background: transparent; }
+/* "New chat" already clears, and only answers need a copy button. */
+#chat button[aria-label="Clear"], #chat .user-row .message-buttons { display: none; }
+#chat .message { border: 0; border-radius: 0; box-shadow: none; }
+#chat .message.user { background: var(--fr-surface) !important; padding: 12px 20px; }
+#chat .message.bot { background: transparent; font-size: 1.05rem; line-height: 1.65; }
+
+#composer { background: var(--fr-surface); padding: 12px 16px; gap: 6px; }
+#composer:focus-within { background: var(--fr-hover); }
+#composer .block, #composer .form { background: transparent; border: 0; box-shadow: none; }
+#question textarea { background: transparent; font-size: 1.1rem; line-height: 1.5; }
+#question button { border-radius: 0; font-weight: 600; min-width: 76px; }
+#mode .wrap { gap: 6px; }
+#mode label { border-radius: 0; background: transparent; box-shadow: none; padding: 4px 10px;
+              font-size: .9rem; color: var(--fr-soft); }
+#mode label.selected { background: var(--fr-bg); color: var(--fr-ink); }
+#mode input { display: none; }
+
+.card { min-height: 96px; align-items: flex-start !important; justify-content: flex-start !important;
+        text-align: left !important; font-weight: 400 !important; padding: 16px !important;
+        transition: background .15s; }
+#upload { background: var(--fr-surface); }
+
+.panel-title { font-size: 1.05rem; margin: 6px 0 0; }
+#sources { max-height: 74vh; overflow-y: auto; }
+.passage { background: var(--fr-surface); padding: 10px 14px; margin-bottom: 10px; }
+.passage summary { display: flex; align-items: baseline; gap: 10px; cursor: pointer; list-style: none; }
+.passage summary::-webkit-details-marker { display: none; }
+.passage summary b { min-width: 22px; text-align: center; background: var(--fr-hover); }
+.passage.cited summary b { background: var(--fr-blue); color: var(--fr-bg); }
+.passage summary span { flex: 1; font-weight: 600; }
+.passage summary em { font-style: normal; font-size: .85rem; color: var(--fr-soft); white-space: nowrap; }
+.passage .text { white-space: pre-wrap; overflow-wrap: anywhere; margin-top: 8px; max-height: 18rem;
+                 overflow: auto; font: .82rem/1.55 ui-monospace, Menlo, monospace; }
+.passage mark { background: var(--fr-mark); color: inherit; }
+.hint { color: var(--fr-soft); font-size: .9rem; }
+button:focus-visible, summary:focus-visible { outline: 3px solid var(--fr-blue); outline-offset: -3px; }
+@media (max-width: 640px) { .card { min-height: 0; } }

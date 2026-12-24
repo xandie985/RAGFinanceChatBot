@@ -3,6 +3,8 @@ name = "finrag"
 version = "1.0.0"
 description = "Cited question answering over annual reports, with a measured retrieval pipeline"
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.11,<3.14"
 dependencies = [
     "gradio>=6.0,<7",

@@ -9,8 +9,9 @@ from finrag.config import Settings
 from finrag.guard import Guard, NemoGuard
 from finrag.index import Index, manifest_for
 from finrag.ingest import load_chunks
-from finrag.llm import ChatModel, OpenAICompatibleModel
+from finrag.llm import ChatModel, LLMError, OpenAICompatibleModel
 from finrag.models import Embedder, LocalEmbedder, LocalReranker, Reranker
+from finrag.recheck import disputed_figures
 from finrag.retrieve import RetrievalConfig, Retriever
 from finrag.schema import Answer, Hit
 from finrag.verify import check_citations, unsupported_numbers
@@ -52,6 +53,7 @@ class Engine:
         reranker: Reranker | None,
         llm: ChatModel,
         guard: Guard | None = None,
+        checker: ChatModel | None = None,
     ) -> None:
         self.settings = settings
         self.index = index
@@ -59,6 +61,7 @@ class Engine:
         self.reranker = reranker
         self.llm = llm
         self.guard = guard
+        self.checker = checker
         self.retriever = Retriever(index, embedder, reranker, settings.candidates)
 
     @classmethod
@@ -72,13 +75,16 @@ class Engine:
             LocalReranker(settings.reranker_model),
             llm,
             NemoGuard(llm) if settings.guardrails else None,
+            OpenAICompatibleModel(settings.for_recheck) if settings.recheck_model else None,
         )
 
     def with_reports(self, paths: Iterable[Path]) -> Engine:
         """Return a new engine that also searches the given PDFs. This one is unchanged."""
         chunks = load_chunks(paths, self.settings.chunk_size, self.settings.chunk_overlap)
         index = self.index.extended(chunks, self.embedder)
-        return Engine(self.settings, index, self.embedder, self.reranker, self.llm, self.guard)
+        return Engine(
+            self.settings, index, self.embedder, self.reranker, self.llm, self.guard, self.checker
+        )
 
     def search(self, question: str, config: RetrievalConfig | None = None) -> list[Hit]:
         return self.retriever.search(question, self.settings.top_k, config)
@@ -109,7 +115,23 @@ class Engine:
         figures = unsupported_numbers(text, question, [hits[n - 1].chunk.text for n in cited])
         if figures:
             warnings.append(f"Not found in the cited passages: {', '.join(figures)}.")
+        if self.checker is not None:
+            warnings += self._second_reading(self.checker, question, text, hits)
         return Answer(text=text, hits=hits, cited=cited, warnings=warnings)
+
+    def _second_reading(
+        self, checker: ChatModel, question: str, text: str, hits: Sequence[Hit]
+    ) -> list[str]:
+        try:
+            disputed = disputed_figures(checker, format_passages(hits), question, text)
+        except (LLMError, ValueError):  # keep the answer, but never imply that it was checked
+            return ["The second reading of the figures did not finish."]
+        return [
+            f"A second reading did not find {figure} in the passages."
+            if reading is None
+            else f"A second reading gave {reading} where the answer says {figure}."
+            for figure, reading in disputed
+        ]
 
     def ask(self, question: str, history: Sequence[Turn] = ()) -> Answer:
         if not self.allows(question):

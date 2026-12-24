@@ -69,6 +69,10 @@ five were shared, and the evaluation showed that was too few for comparisons
 Figures that are not in the cited passages are flagged, allowing for unit changes and rounding. It is free and
 deterministic. *It does not* check units, or whether the right row or year was read.
 
+**An optional second reading.** To catch a wrong row or year, `recheck.py` hides the figures in the answer, has a second model fill
+them in from the passages, and compares the two in code. The user sees both readings, and a check that fails says so. *Cost:* one more
+model call, and passages also go to the second model's server. It works only with a stronger model ([results](EVALUATION.md)).
+
 **Abstention through a fixed token.** The model replies `NOT_IN_REPORTS`, which code can detect
 reliably. The interface shows a readable sentence instead.
 

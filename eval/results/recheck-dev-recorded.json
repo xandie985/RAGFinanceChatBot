@@ -1,0 +1,181 @@
+{
+  "model": "claude-sonnet-5-6",
+  "split": "dev",
+  "median_seconds": null,
+  "unreadable_replies": [],
+  "wrong": {
+    "flagged": "1/1",
+    "interval_95": [
+      0.21,
+      1.0
+    ],
+    "flagged_by_figure_check": "0/1"
+  },
+  "swapped": {
+    "flagged": "6/6",
+    "interval_95": [
+      0.61,
+      1.0
+    ],
+    "flagged_by_figure_check": "0/6"
+  },
+  "right": {
+    "flagged": "0/11",
+    "interval_95": [
+      0.0,
+      0.26
+    ],
+    "flagged_by_figure_check": "0/11"
+  },
+  "cases": [
+    {
+      "id": "goog-08",
+      "kind": "right",
+      "answer": "Alphabet paid $19,164 million for income taxes, net of refunds, in 2023 [5].",
+      "disputed": []
+    },
+    {
+      "id": "goog-08",
+      "kind": "swapped",
+      "answer": "Alphabet paid $18,892 million for income taxes, net of refunds, in 2023 [5].",
+      "swap": "19,164 -> 18,892",
+      "disputed": [
+        [
+          "18,892",
+          "19,164"
+        ]
+      ]
+    },
+    {
+      "id": "goog-11",
+      "kind": "right",
+      "answer": "Alphabet's sales and marketing expenses in fiscal 2021 were $22,912 million. [2]",
+      "disputed": []
+    },
+    {
+      "id": "goog-11",
+      "kind": "swapped",
+      "answer": "Alphabet's sales and marketing expenses in fiscal 2021 were $26,567 million. [2]",
+      "swap": "22,912 -> 26,567",
+      "disputed": [
+        [
+          "26,567",
+          "22,912"
+        ]
+      ]
+    },
+    {
+      "id": "goog-14",
+      "kind": "right",
+      "answer": "Alphabet adjusted the estimated useful life of its servers from four years to six years, effective beginning in fiscal year 2023 [1]. This change reflects the new span over which the company assumes its server machines remain serviceable for cost write-off purposes.",
+      "disputed": []
+    },
+    {
+      "id": "msft-03",
+      "kind": "right",
+      "answer": "Microsoft stated it has a portfolio of over 70,000 U.S. and international patents issued. [1]",
+      "disputed": []
+    },
+    {
+      "id": "msft-03",
+      "kind": "swapped",
+      "answer": "Microsoft stated it has a portfolio of over 19,000 U.S. and international patents issued. [1]",
+      "swap": "70,000 -> 19,000",
+      "disputed": [
+        [
+          "19,000",
+          "70,000"
+        ]
+      ]
+    },
+    {
+      "id": "msft-08",
+      "kind": "wrong",
+      "answer": "Microsoft spent $4.2 billion on additions to property and equipment in fiscal year 2023 [2].",
+      "disputed": [
+        [
+          "4.2",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "msft-11",
+      "kind": "right",
+      "answer": "According to the sensitivity analysis table, a 10% decrease in foreign exchange rates would result in a potential loss of $8,122 million to earnings from revenue. [1]",
+      "disputed": []
+    },
+    {
+      "id": "msft-14",
+      "kind": "right",
+      "answer": "Microsoft announced a decision to reduce its overall workforce by approximately 10,000 jobs in January 2023 [1]. This reduction was part of a corporate program that included $800 million in employee severance expenses recorded during the three months ended December 31, 2022 [1].",
+      "disputed": []
+    },
+    {
+      "id": "nvda-08",
+      "kind": "right",
+      "answer": "$6,986 million of NVIDIA's fiscal 2023 revenue came from customers with a Taiwan billing address [1].",
+      "disputed": []
+    },
+    {
+      "id": "nvda-08",
+      "kind": "swapped",
+      "answer": "$8,544 million of NVIDIA's fiscal 2023 revenue came from customers with a Taiwan billing address [1].",
+      "swap": "6,986 -> 8,544",
+      "disputed": [
+        [
+          "8,544",
+          "6,986"
+        ]
+      ]
+    },
+    {
+      "id": "nvda-11",
+      "kind": "right",
+      "answer": "According to the table in the five-year stock performance graph, $100 invested in NVIDIA stock on January 28, 2018, was worth $338.18 on January 29, 2023 [2].",
+      "disputed": []
+    },
+    {
+      "id": "nvda-11",
+      "kind": "swapped",
+      "answer": "According to the table in the five-year stock performance graph, $100 invested in NVIDIA stock on January 28, 2018, was worth $378.94 on January 29, 2023 [2].",
+      "swap": "338.18 -> 378.94",
+      "disputed": [
+        [
+          "378.94",
+          "338.18"
+        ]
+      ]
+    },
+    {
+      "id": "nvda-14",
+      "kind": "right",
+      "answer": "In fiscal year 2023, NVIDIA booked a total charge of $2.17 billion due to excess inventory, which included $1.04 billion for inventory on hand and $1.13 billion for inventory purchase obligations in excess of demand expectations [1]. This amount is also confirmed as the total inventory provisions for the fiscal year [2].",
+      "disputed": []
+    },
+    {
+      "id": "multi-03",
+      "kind": "right",
+      "answer": "Alphabet repurchased $62.2 billion in shares during the year ended December 31, 2023 [1]. In contrast, NVIDIA repurchased $10.04 billion in shares during fiscal year 2023 [2].",
+      "disputed": []
+    },
+    {
+      "id": "multi-06",
+      "kind": "right",
+      "answer": "NVIDIA reported net cash provided by operating activities of $5,641 million for the year ended January 29, 2023 [3]. Alphabet reported net cash provided by operating activities of $101,746 million for the year ended December 31, 2023 [1]. Microsoft reported net cash from operations of $87,582 million for the year ended June 30, 2023 [5].",
+      "disputed": []
+    },
+    {
+      "id": "multi-06",
+      "kind": "swapped",
+      "answer": "NVIDIA reported net cash provided by operating activities of $9,108 million for the year ended January 29, 2023 [3]. Alphabet reported net cash provided by operating activities of $101,746 million for the year ended December 31, 2023 [1]. Microsoft reported net cash from operations of $87,582 million for the year ended June 30, 2023 [5].",
+      "swap": "5,641 -> 9,108",
+      "disputed": [
+        [
+          "9,108",
+          "5,641"
+        ]
+      ]
+    }
+  ]
+}

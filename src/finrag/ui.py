@@ -1,4 +1,4 @@
-"""The web interface: a chat on the left, the passages behind each answer on the right."""
+"""The web interface: a centred chat, with the passages behind each answer beside it."""
 
 from __future__ import annotations
 
@@ -41,18 +41,14 @@ THEME = gr.themes.Base(
     font=["system-ui", "sans-serif"],
     font_mono=["ui-monospace", "monospace"],
 )
-CSS = """
-.gradio-container { max-width: 1280px !important; margin: 0 auto !important; }
-#sources { max-height: 760px; overflow-y: auto; }
-.passage { border: 1px solid var(--border-color-primary); border-radius: 8px;
-           padding: 10px 12px; margin-bottom: 10px; }
-.passage.cited { border-left: 4px solid var(--color-accent); }
-.passage header { display: flex; justify-content: space-between; gap: 8px; font-weight: 600; }
-.passage header span:last-child { font-weight: 400; white-space: nowrap; }
-.passage .text { white-space: pre-wrap; overflow-wrap: anywhere; margin-top: 6px;
-                 font-size: var(--text-sm); }
-.hint { color: var(--body-text-color-subdued); }
-"""
+# Pixel drawings and styles ship with the package.
+ASSETS = Path(__file__).parent / "assets"
+CSS = (ASSETS / "ui.css").read_text(encoding="utf-8")
+HEADLINE = (ASSETS / "headline.svg").read_text(encoding="utf-8")
+LOGO = (ASSETS / "logo.svg").read_text(encoding="utf-8")
+
+# A figure with at least two digits, such as 307,394 or 85.5. Years are left out.
+_FIGURE = re.compile(r"((?<![\d.,])(?!(?:19|20)\d\d(?![\d,.]*\d))\d[\d,.]*\d(?!\d))")
 
 _MARKUP = re.compile(r"[\\`*_{}\[\]()#+\-.!|~$:>]")
 logger = logging.getLogger(__name__)
@@ -68,19 +64,35 @@ def _plain(text: str) -> str:
     return _MARKUP.sub(lambda m: f"&#{ord(m.group())};", html.escape(text, quote=False))
 
 
-def _sources_html(hits: Sequence[Hit], cited: Sequence[int] | None = None) -> str:
+def _marked(text: str, figures: set[str]) -> str:
+    """Escape ``text`` and highlight the figures the answer quotes."""
+    parts = _FIGURE.split(text)  # the figures are at the odd positions
+    return "".join(
+        f"<mark>{html.escape(part)}</mark>" if i % 2 and part in figures else html.escape(part)
+        for i, part in enumerate(parts)
+    )
+
+
+def _sources_html(hits: Sequence[Hit], cited: Sequence[int] | None = None, answer: str = "") -> str:
     """Render passages; ``cited`` is None when no answer was generated."""
     if not hits:
         return NO_PASSAGES
-    cards = []
+    figures = set(_FIGURE.findall(answer))
+    summary = f"{len(hits)} passages"
+    if cited is not None:
+        summary += f", {len(cited)} cited"
+    cards = [f"<p class='hint'>{summary}</p>"]
     for number, hit in enumerate(hits, start=1):
         used = cited is not None and number in cited
         status = "" if cited is None else ("Cited" if used else "Not cited")
+        # Cited passages start open, so the evidence is visible without a click.
+        opened = " open" if used or not cited else ""
         cards.append(
-            f"<article class='passage{' cited' if used else ''}'>"
-            f"<header><span>[{number}] {html.escape(hit.chunk.title)}, "
-            f"page {hit.chunk.page}</span><span>{status}</span></header>"
-            f"<div class='text'>{html.escape(hit.chunk.text)}</div></article>"
+            f"<details class='passage{' cited' if used else ''}'{opened}>"
+            f"<summary><b>{number}</b><span>{html.escape(hit.chunk.title)}, "
+            f"page {hit.chunk.page}</span><em>{status}</em></summary>"
+            f"<div class='text'>{_marked(hit.chunk.text, figures if used else set())}</div>"
+            "</details>"
         )
     return "".join(cards)
 
@@ -150,7 +162,7 @@ def _respond(
     # Only real answers become context for follow-up questions.
     if not answer.abstained:
         history = [*history, (question, answer.text)]
-    yield show(_format_answer(answer), _sources_html(answer.hits, answer.cited))
+    yield show(_format_answer(answer), _sources_html(answer.hits, answer.cited, answer.text))
 
 
 def _add_report(engine: Engine, path: str) -> tuple[Engine | None, str]:
@@ -179,8 +191,25 @@ def build_app(engine: Engine) -> gr.Blocks:
         chat: Messages,
         history: list[Turn],
         session: Engine | None,
-    ) -> Iterator[tuple[Messages, str, list[Turn], str]]:
-        yield from _respond(session or engine, question, mode, chat, history)
+    ) -> Iterator[tuple[Any, ...]]:
+        for step in _respond(session or engine, question, mode, chat, history):
+            # The greeting makes way for the conversation and its sources.
+            messages, sources, turns, box = step
+            started = bool(messages)
+            yield (
+                gr.update(value=messages, visible=started),
+                sources,
+                turns,
+                box,
+                gr.update(visible=not started),
+                gr.update(visible=started),
+                gr.update(visible=not started),
+            )
+
+    def reset() -> tuple[Any, ...]:
+        shown, hidden = gr.update(visible=True), gr.update(visible=False)
+        empty = gr.update(value=[], visible=False)
+        return empty, NO_PASSAGES, [], "", shown, hidden, shown
 
     def upload(path: str | None, session: Engine | None) -> tuple[Engine | None, Any, None]:
         if path is None:
@@ -195,43 +224,67 @@ def build_app(engine: Engine) -> gr.Blocks:
         # gr.State deep-copies its initial value, so None stands for the shared engine.
         session = gr.State(None)
         history = gr.State([])
-        gr.Markdown(f"# {TITLE}\nCited answers from: {reports}.")
-        with gr.Row():
-            with gr.Column(scale=3, min_width=360):
+        with gr.Row(elem_id="bar", equal_height=True):
+            gr.HTML(f"<div class='brand'>{LOGO}<strong>{TITLE}</strong></div>")
+            clear = gr.Button("New chat", elem_id="new-chat", scale=0, min_width=120)
+        with gr.Row(elem_id="workspace", equal_height=False):
+            with gr.Column(scale=3, min_width=360, elem_id="conversation"):
+                with gr.Column(elem_id="welcome") as welcome:
+                    gr.HTML(
+                        f"<div class='welcome'>{HEADLINE}"
+                        f"<p>Cited answers from: {reports}.</p></div>"
+                    )
                 chat = gr.Chatbot(
-                    label="Conversation",
-                    height=460,
+                    show_label=False,
+                    elem_id="chat",
+                    height=None,
+                    min_height=200,
+                    max_height="62vh",
                     buttons=["copy"],
                     feedback_options=None,
                     latex_delimiters=[],
                     allow_tags=False,
+                    visible=False,
                 )
-                question = gr.Textbox(
-                    label="Question",
-                    placeholder="Ask about revenue, costs, risks or governance",
-                    submit_btn="Ask",
-                )
-                mode = gr.Radio([ANSWER_MODE, SEARCH_MODE], value=ANSWER_MODE, label="Mode")
-                gr.Examples(EXAMPLES, inputs=question, label="Example questions")
-                clear = gr.Button("Clear conversation", size="sm")
-                with gr.Accordion("Add your own report (PDF)", open=False):
+                with gr.Column(elem_id="composer"):
+                    question = gr.Textbox(
+                        show_label=False,
+                        container=False,
+                        placeholder="Ask about revenue, risks or costs",
+                        submit_btn="Ask",
+                        elem_id="question",
+                    )
+                    mode = gr.Radio(
+                        [ANSWER_MODE, SEARCH_MODE],
+                        value=ANSWER_MODE,
+                        show_label=False,
+                        container=False,
+                        elem_id="mode",
+                    )
+                with gr.Row(elem_id="suggestions") as suggestions:
+                    cards = [
+                        gr.Button(example, elem_classes="card", min_width=160)
+                        for example in EXAMPLES[:4]
+                    ]
+                with gr.Accordion("Add your own report (PDF)", open=False, elem_id="upload"):
                     pdf = gr.File(
                         label=f"PDF with a text layer, up to {MAX_UPLOAD_MB} MB",
                         file_types=[".pdf"],
                     )
                     status = gr.Markdown()
-            with gr.Column(scale=2, min_width=320):
-                gr.Markdown("### Sources")
+            with gr.Column(scale=2, min_width=320, visible=False, elem_id="panel") as panel:
+                gr.HTML("<h2 class='panel-title'>Sources</h2>")
                 sources = gr.HTML(NO_PASSAGES, elem_id="sources")
 
-        question.submit(
-            ask,
-            [question, mode, chat, history, session],
-            [chat, sources, history, question],
-            api_name="ask",
-        )
+        inputs = [question, mode, chat, history, session]
+        outputs = [chat, sources, history, question, welcome, panel, suggestions]
+        question.submit(ask, inputs, outputs, api_name="ask")
+        for card in cards:
+            card.click(lambda text: text, card, question, api_visibility="private").then(
+                ask, inputs, outputs, api_visibility="private"
+            )
         pdf.upload(upload, [pdf, session], [session, status, pdf], api_name="upload")
-        clear.click(lambda: ([], [], NO_PASSAGES), None, [chat, history, sources])
+        clear.click(reset, None, outputs, api_visibility="private")
     return app
 
 

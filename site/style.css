@@ -84,6 +84,20 @@ pre { overflow-x: auto; padding: 1rem 1.1rem; background: var(--panel); clip-pat
 .grid > div { padding: 26px 28px 30px; box-shadow: 0 0 0 1px var(--line); }
 .grid h3 { margin: 0 0 .5rem; font-size: 1.3rem; }
 .grid p { margin: 0; color: var(--muted); }
+/* Hovering a cell fills it with a colour from the opening scene. */
+.grid > div { --hue: #5b8cf0; --on-hue: #101114; transition: background .18s, color .18s; }
+.grid > div:nth-child(6n+2) { --hue: #9b6cf0; }
+.grid > div:nth-child(6n+3) { --hue: #ec7a6c; }
+.grid > div:nth-child(6n+4) { --hue: #f7c948; }
+.grid > div:nth-child(6n+5) { --hue: #2e7d6b; --on-hue: #fff; }
+.grid > div:nth-child(6n) { --hue: #e08a46; }
+.grid > div:hover { background: var(--hue); color: var(--on-hue); }
+.grid > div:hover p, .grid > div:hover small { color: var(--on-hue); }
+.logos { grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); }
+.logos > div { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 26px 10px; text-align: center; font-size: .9rem; font-weight: 600; }
+.logos i { width: 34px; height: 34px; background: currentColor; -webkit-mask: var(--u) center / contain no-repeat; mask: var(--u) center / contain no-repeat; }
+.logos b { display: grid; place-items: center; height: 34px; font: 700 18px ui-monospace, Menlo, monospace; }
+.logos small { display: block; margin-top: 2px; color: var(--muted); font-size: .78rem; font-weight: 400; line-height: 1.4; }
 .notes section > div:not(.grid) { min-width: 0; padding: 0 28px 2rem; }
 .scroll { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; }

@@ -1,6 +1,8 @@
 # Financial Reports RAG
 
-**[Try the search in your browser](https://xandie985.github.io/RAGFinanceChatBot/)**
+**[▶ Try it live](https://xandie985.github.io/RAGFinanceChatBot/#search)** (search runs in your browser) · **[Project page](https://xandie985.github.io/RAGFinanceChatBot/)**
+
+[![The project page: a pixel-art reader at a night desk under the headline "Ask the reports"](docs/site.jpg)](https://xandie985.github.io/RAGFinanceChatBot/)
 
 Ask questions about the 2023 annual reports of Alphabet, Microsoft and NVIDIA (351 pages) and get short
 answers that cite the exact page. If the reports do not contain the answer, it says so.
@@ -13,6 +15,8 @@ answers that cite the exact page. If the reports do not contain the answer, it s
 - **Optional guardrails:** NeMo Guardrails can screen questions for prompt injection before anything is searched.
 - **Local by default:** search runs on your machine with no API key. Answers use any
   OpenAI-compatible model, local or hosted.
+
+The full app, which also writes the answers, runs on your machine ([how to run it](#run-it)):
 
 ![A comparison answered with citations, next to its source passages](docs/demo.jpg)
 
